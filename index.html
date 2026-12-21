@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELIN FASHION – Dịu dàng trong nét, cuốn hút trong gu.</title>
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#5C111E',
+              mid: '#4A0D18',
+              dark: '#320810',
+              light: '#7F1B2C',
+              soft: '#F7EBEF'
+            },
+            cream: {
+              DEFAULT: '#FDF9F4',
+              card: '#F5EDE3',
+              border: '#E5D8C9'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDF9F4;
+      color: #2B0D12;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F5EDE3; }
+    ::-webkit-scrollbar-thumb { background: #5C111E; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #320810; }
+    .page-section { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-img-wrap img {
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== HEADER CỐ ĐỊNH (STICKY) ==================== -->
+  <header class="sticky top-0 z-50 bg-[#FDF9F4]/95 backdrop-blur-md border-b border-[#E5D8C9] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Logo chữ đỏ nền trắng kem -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left shrink-0 bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl px-3 py-1.5 shadow-sm hover:border-[#5C111E]/40 transition">
+          <div class="w-9 h-9 rounded-full bg-[#FDF9F4] border border-[#5C111E]/30 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="images/elin-logo.png" alt="ELIN FASHION Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <svg viewBox="0 0 60 60" class="w-8 h-8 hidden" fill="none">
+              <ellipse cx="30" cy="30" rx="22" ry="26" stroke="#5C111E" stroke-width="1.6"/>
+              <ellipse cx="30" cy="30" rx="19" ry="23" stroke="#5C111E" stroke-width="0.9"/>
+              <text x="15" y="34" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="600" fill="#5C111E">E</text>
+              <text x="27" y="42" font-family="'Playfair Display', Georgia, serif" font-size="22" font-style="italic" font-weight="500" fill="#5C111E">L</text>
+            </svg>
+          </div>
+          <div class="leading-none pr-1">
+            <div class="font-serif-title font-bold text-lg sm:text-xl text-[#5C111E] tracking-wide">ELIN <span class="text-[#7F1B2C]">✦</span></div>
+            <div class="text-[9px] font-bold tracking-[0.28em] text-[#5C111E] uppercase mt-0.5">Fashion</div>
+          </div>
+        </button>
+
+        <!-- Thanh điều hướng Desktop (5 mục chính) -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold transition">Trang chủ</button>
+          <button data-nav="about" onclick="switchTab('about')" class="nav-btn px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold transition">Giới thiệu</button>
+          <button data-nav="products" onclick="switchTab('products')" class="nav-btn px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold transition">Sản phẩm</button>
+          <button data-nav="cart" onclick="switchTab('cart')" class="nav-btn px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold transition">Giỏ hàng &amp; Đặt hàng</button>
+          <button data-nav="checkout" onclick="switchTab('checkout')" class="nav-btn px-3.5 py-2 rounded-full text-xs xl:text-sm font-semibold transition">Thanh toán &amp; Theo dõi</button>
+        </nav>
+
+        <!-- Tìm kiếm + Giỏ hàng + Nút Quản trị CHỈ ICON -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <div class="hidden sm:flex items-center bg-[#F5EDE3] border border-[#E5D8C9] rounded-full px-3.5 py-2 w-40 md:w-48 xl:w-52 focus-within:ring-2 focus-within:ring-[#5C111E]/35 focus-within:border-[#5C111E] transition">
+            <input id="header-search-input" type="text" placeholder="Tìm sản phẩm..." class="bg-transparent text-xs sm:text-sm outline-none w-full placeholder-[#8C6A70] text-[#2B0D12]" onkeydown="if(event.key==='Enter') handleHeaderSearch()" />
+            <button onclick="handleHeaderSearch()" title="Tìm kiếm" class="text-[#5C111E] hover:text-[#320810] pl-1.5 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <button onclick="switchTab('cart')" class="flex items-center gap-2 bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z" stroke-linejoin="round"/><path d="M9 7a3 3 0 016 0" stroke-linecap="round"/></svg>
+            <span class="hidden sm:inline">Giỏ hàng</span>
+            <span id="cart-badge" class="bg-[#F2D2A9] text-[#320810] text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Nút Quản trị CHỈ CÓ ICON bánh răng -->
+          <button data-nav="admin" onclick="switchTab('admin')" title="Quản trị viên" aria-label="Quản trị viên" class="nav-btn w-10 h-10 rounded-full border border-[#5C111E]/25 bg-[#F5EDE3] hover:bg-[#5C111E] hover:text-[#FDF9F4] text-[#320810] flex items-center justify-center transition shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+
+          <!-- Hamburger mobile -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-[#F5EDE3] border border-[#E5D8C9] text-[#320810]" aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-1 border-t border-[#E5D8C9]">
+        <div class="flex items-center bg-[#F5EDE3] border border-[#E5D8C9] rounded-full px-3.5 py-2 my-3">
+          <input id="mobile-search-input" type="text" placeholder="Tìm sản phẩm thời trang..." class="bg-transparent text-sm outline-none w-full placeholder-[#8C6A70]" onkeydown="if(event.key==='Enter') handleMobileSearch()" />
+          <button onclick="handleMobileSearch()" class="text-[#5C111E] pl-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-nav="home" onclick="switchTab('home'); toggleMobileMenu()" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Trang chủ</button>
+          <button data-nav="about" onclick="switchTab('about'); toggleMobileMenu()" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Giới thiệu</button>
+          <button data-nav="products" onclick="switchTab('products'); toggleMobileMenu()" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Sản phẩm</button>
+          <button data-nav="cart" onclick="switchTab('cart'); toggleMobileMenu()" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Giỏ hàng &amp; Đặt hàng</button>
+          <button data-nav="checkout" onclick="switchTab('checkout'); toggleMobileMenu()" class="nav-btn text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold">Thanh toán &amp; Theo dõi</button>
+          <button data-nav="admin" onclick="switchTab('admin'); toggleMobileMenu()" title="Quản trị viên" aria-label="Quản trị viên" class="nav-btn flex items-center justify-center px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
+    <section id="tab-home" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+      <!-- Hero Banner nền trắng kem -->
+      <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-[#FDF9F4] border border-[#E5D8C9] px-4 py-1.5 rounded-full text-xs font-bold tracking-widest text-[#5C111E] uppercase">
+              <span class="w-2 h-2 rounded-full bg-[#5C111E]"></span>
+              ELIN FASHION ✦
+            </div>
+            <h1 class="font-serif-title font-bold text-3xl sm:text-5xl lg:text-[48px] leading-[1.15] text-[#320810]">
+              ELIN FASHION<br/>Dịu dàng trong nét,<br/><span class="text-[#5C111E] italic">cuốn hút trong gu.</span>
+            </h1>
+            <p class="text-sm sm:text-base font-medium text-[#7F1B2C]">
+              Thương hiệu yêu thích của các trang thương mại điện tử
+            </p>
+            <p class="text-sm text-[#5C3A40] leading-relaxed max-w-xl">
+              Những thiết kế trẻ trung, năng động, được chăm chút tỉ mỉ từ chất liệu, form dáng thoải mái đến từng đường nét tinh tế dành riêng cho phái đẹp hiện đại.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchTab('products')" class="bg-[#5C111E] hover:bg-[#320810] text-[#FDF9F4] px-7 py-3.5 rounded-2xl text-sm font-bold tracking-wide shadow-md transition">
+                KHÁM PHÁ NGAY
+              </button>
+              <button onclick="goToTrackingTab()" class="bg-[#FDF9F4] hover:bg-white text-[#320810] border border-[#D8C5B8] px-6 py-3.5 rounded-2xl text-sm font-semibold transition">
+                Tra cứu đơn hàng
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5D8C9]">
+              <div>
+                <div class="font-serif-title font-bold text-2xl sm:text-3xl text-[#320810]">25+</div>
+                <div class="text-xs text-[#6B4B50] mt-0.5">Thiết kế tuyển chọn</div>
+              </div>
+              <div>
+                <div class="font-serif-title font-bold text-2xl sm:text-3xl text-[#320810]">100%</div>
+                <div class="text-xs text-[#6B4B50] mt-0.5">Chất liệu cao cấp</div>
+              </div>
+              <div>
+                <div class="font-serif-title font-bold text-lg sm:text-2xl text-[#320810] leading-tight">Toàn quốc</div>
+                <div class="text-xs text-[#6B4B50] mt-0.5">Giao nhanh toàn quốc</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-4 sm:p-6 lg:p-8">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] sm:aspect-[5/4] bg-[#320810]">
+              <img
+                src="images/elin-hero.png"
+                alt="ELIN FASHION Collection"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#320810]/80 via-[#320810]/10 to-transparent"></div>
+              <div class="absolute top-4 left-4 bg-[#FDF9F4]/95 backdrop-blur-sm text-[#320810] px-3.5 py-1.5 rounded-full text-xs font-bold tracking-widest flex items-center gap-1.5 shadow">
+                <span>ELIN FASHION</span>
+                <span class="text-[#7F1B2C]">✦</span>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5 text-[#FDF9F4] flex items-end justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.2em] text-[#F2D2A9] font-semibold">Bộ sưu tập 2026</div>
+                  <div class="font-serif-title text-xl sm:text-2xl font-bold mt-0.5">Dịu dàng trong nét, cuốn hút trong gu</div>
+                </div>
+                <button onclick="switchTab('products')" class="shrink-0 bg-[#FDF9F4] text-[#320810] hover:bg-[#F2D2A9] px-4 py-2 rounded-full text-xs font-bold transition">
+                  Xem BST →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh mục sản phẩm (5 thẻ) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Bộ sưu tập thời trang</div>
+            <h2 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810] mt-1">Danh mục sản phẩm</h2>
+          </div>
+          <button onclick="filterByCategoryAndGo('ALL')" class="text-sm font-semibold text-[#5C111E] hover:text-[#320810] inline-flex items-center gap-1 transition">
+            Xem tất cả 25 sản phẩm <span>→</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div onclick="filterByCategoryAndGo('BST Chân váy')" class="group cursor-pointer bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="relative h-44 rounded-2xl overflow-hidden bg-white">
+                <img src="images/bst-chan-vay.png" alt="BST Chân váy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=600&q=80'"/>
+                <span class="absolute top-2 right-2 bg-[#320810]/90 text-[#FDF9F4] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full">ELIN ✦</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-title font-bold text-lg text-[#320810]">BST Chân váy</h3>
+                <p class="text-[11px] text-[#6B4B50] mt-1 leading-relaxed">Xếp ly, maxi, linen, Marci, lụa (5 sản phẩm).</p>
+              </div>
+              <div class="text-xs font-bold text-[#5C111E] mt-3 group-hover:translate-x-1 transition inline-flex items-center gap-1">Khám phá →</div>
+            </div>
+          </div>
+
+          <div onclick="filterByCategoryAndGo('BST Quần')" class="group cursor-pointer bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="relative h-44 rounded-2xl overflow-hidden bg-white">
+                <img src="images/bst-quan.png" alt="BST Quần" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80'"/>
+                <span class="absolute top-2 right-2 bg-[#320810]/90 text-[#FDF9F4] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full">ELIN ✦</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-title font-bold text-lg text-[#320810]">BST Quần</h3>
+                <p class="text-[11px] text-[#6B4B50] mt-1 leading-relaxed">Jeans ống rộng, ống loe, tây, short, cargo (5 SP).</p>
+              </div>
+              <div class="text-xs font-bold text-[#5C111E] mt-3 group-hover:translate-x-1 transition inline-flex items-center gap-1">Khám phá →</div>
+            </div>
+          </div>
+
+          <div onclick="filterByCategoryAndGo('BST Áo')" class="group cursor-pointer bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="relative h-44 rounded-2xl overflow-hidden bg-white">
+                <img src="images/bst-ao.png" alt="BST Áo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80'"/>
+                <span class="absolute top-2 right-2 bg-[#320810]/90 text-[#FDF9F4] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full">ELIN ✦</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-title font-bold text-lg text-[#320810]">BST Áo</h3>
+                <p class="text-[11px] text-[#6B4B50] mt-1 leading-relaxed">Tay phồng, cổ yếm, sơ mi ren, trễ vai (5 SP).</p>
+              </div>
+              <div class="text-xs font-bold text-[#5C111E] mt-3 group-hover:translate-x-1 transition inline-flex items-center gap-1">Khám phá →</div>
+            </div>
+          </div>
+
+          <div onclick="filterByCategoryAndGo('BST Đầm')" class="group cursor-pointer bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="relative h-44 rounded-2xl overflow-hidden bg-white">
+                <img src="images/bst-dam.png" alt="BST Đầm" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80'"/>
+                <span class="absolute top-2 right-2 bg-[#320810]/90 text-[#FDF9F4] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full">ELIN ✦</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-title font-bold text-lg text-[#320810]">BST Đầm</h3>
+                <p class="text-[11px] text-[#6B4B50] mt-1 leading-relaxed">Đầm yếm ren, mini goothun, polo, maxi (5 SP).</p>
+              </div>
+              <div class="text-xs font-bold text-[#5C111E] mt-3 group-hover:translate-x-1 transition inline-flex items-center gap-1">Khám phá →</div>
+            </div>
+          </div>
+
+          <div onclick="filterByCategoryAndGo('BST Phong cách')" class="group cursor-pointer bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col">
+            <div class="p-3 pb-0">
+              <div class="relative h-44 rounded-2xl overflow-hidden bg-white">
+                <img src="images/bst-phong-cach.png" alt="BST Phong cách" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=600&q=80'"/>
+                <span class="absolute top-2 right-2 bg-[#320810]/90 text-[#FDF9F4] text-[9px] font-bold tracking-wider px-2 py-0.5 rounded-full">ELIN ✦</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-title font-bold text-lg text-[#320810]">BST Phong cách</h3>
+                <p class="text-[11px] text-[#6B4B50] mt-1 leading-relaxed">Các bản phối sẵn hiện đại, thanh lịch (5 SP).</p>
+              </div>
+              <div class="text-xs font-bold text-[#5C111E] mt-3 group-hover:translate-x-1 transition inline-flex items-center gap-1">Khám phá →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gợi ý dành riêng cho bạn -->
+      <div class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Gợi ý dành riêng cho bạn</div>
+            <h2 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810] mt-1">Tuyển tập thời trang</h2>
+          </div>
+          <button onclick="filterByCategoryAndGo('ALL')" class="text-sm font-semibold text-[#5C111E] hover:text-[#320810] inline-flex items-center gap-1 transition">
+            Xem tất cả <span>→</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setHomeFilter('Bán chạy')" data-home-filter="Bán chạy" class="home-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Sản phẩm bán chạy</button>
+          <button onclick="setHomeFilter('Mới')" data-home-filter="Mới" class="home-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Sản phẩm mới</button>
+          <button onclick="setHomeFilter('Nổi bật')" data-home-filter="Nổi bật" class="home-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Sản phẩm nổi bật</button>
+          <button onclick="setHomeFilter('Khuyến mãi')" data-home-filter="Khuyến mãi" class="home-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition">Sản phẩm khuyến mãi</button>
+        </div>
+
+        <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+
+      <!-- KHU VỰC MÃ GIẢM GIÁ (VOUCHER) - ĐẶT NGAY SAU PHẦN GỢI Ý -->
+      <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 sm:p-9 space-y-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Ưu đãi độc quyền</div>
+            <h2 class="font-serif-title font-bold text-3xl text-[#320810] mt-1">Mã giảm giá dành cho bạn</h2>
+          </div>
+          <p class="text-xs text-[#6B4B50]">Sao chép mã và áp dụng tại bước <strong>Giỏ hàng &amp; Đặt hàng</strong></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-[#FDF9F4] border-2 border-dashed border-[#5C111E]/35 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#5C111E] transition">
+            <div class="space-y-1">
+              <div class="inline-block bg-[#5C111E] text-[#FDF9F4] text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full">VẬN CHUYỂN</div>
+              <div class="font-serif-title font-bold text-xl text-[#320810]">FREESHIP</div>
+              <p class="text-xs text-[#5C3A40]">Miễn phí vận chuyển cho đơn từ 199.000đ</p>
+            </div>
+            <button onclick="copyVoucherCode('FREESHIP')" class="w-full bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold py-2.5 rounded-xl transition">Sao chép mã</button>
+          </div>
+
+          <div class="bg-[#FDF9F4] border-2 border-dashed border-[#5C111E]/35 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#5C111E] transition">
+            <div class="space-y-1">
+              <div class="inline-block bg-[#7F1B2C] text-[#FDF9F4] text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full">GIẢM 20K</div>
+              <div class="font-serif-title font-bold text-xl text-[#320810]">ELIN20</div>
+              <p class="text-xs text-[#5C3A40]">Giảm 20.000đ cho đơn từ 250.000đ</p>
+            </div>
+            <button onclick="copyVoucherCode('ELIN20')" class="w-full bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold py-2.5 rounded-xl transition">Sao chép mã</button>
+          </div>
+
+          <div class="bg-[#FDF9F4] border-2 border-dashed border-[#5C111E]/35 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#5C111E] transition">
+            <div class="space-y-1">
+              <div class="inline-block bg-[#5C111E] text-[#FDF9F4] text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full">GIẢM 50K</div>
+              <div class="font-serif-title font-bold text-xl text-[#320810]">ELIN50</div>
+              <p class="text-xs text-[#5C3A40]">Giảm 50.000đ cho đơn từ 500.000đ</p>
+            </div>
+            <button onclick="copyVoucherCode('ELIN50')" class="w-full bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold py-2.5 rounded-xl transition">Sao chép mã</button>
+          </div>
+
+          <div class="bg-[#FDF9F4] border-2 border-dashed border-[#5C111E]/35 rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#5C111E] transition">
+            <div class="space-y-1">
+              <div class="inline-block bg-[#4A0D18] text-[#F2D2A9] text-[10px] font-bold tracking-widest px-2.5 py-0.5 rounded-full">GIẢM 10%</div>
+              <div class="font-serif-title font-bold text-xl text-[#320810]">ELIN10</div>
+              <p class="text-xs text-[#5C3A40]">Giảm 10% (tối đa 100.000đ) cho đơn từ 799.000đ</p>
+            </div>
+            <button onclick="copyVoucherCode('ELIN10')" class="w-full bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold py-2.5 rounded-xl transition">Sao chép mã</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GIỚI THIỆU ==================== -->
+    <section id="tab-about" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="inline-block bg-[#F5EDE3] border border-[#E5D8C9] text-[#5C111E] text-xs font-bold px-4 py-1.5 rounded-full">Về chúng tôi</span>
+        <h1 class="font-serif-title font-bold text-4xl sm:text-5xl text-[#320810] tracking-wide">ELIN FASHION</h1>
+        <p class="font-serif-title italic text-xl sm:text-2xl text-[#7F1B2C]">“Dịu dàng trong nét, cuốn hút trong gu.”</p>
+        <p class="text-sm sm:text-base text-[#4A252C] leading-relaxed">
+          ELIN FASHION là thương hiệu thời trang nữ hiện đại, hướng đến vẻ đẹp thanh lịch, trẻ trung và đầy cá tính. Mỗi thiết kế là sự kết hợp hài hòa giữa xu hướng thời trang, chất liệu được chọn lọc và form dáng tinh tế, giúp phái đẹp luôn tự tin, thoải mái và tỏa sáng theo cách riêng.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 sm:p-10">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Hành trình thương hiệu</div>
+          <h2 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810]">Câu chuyện hình thành thương hiệu</h2>
+          <p class="text-sm sm:text-base text-[#4A252C] leading-relaxed">
+            Xuất phát từ mong muốn giúp phái đẹp tự tin thể hiện phong cách cá nhân thông qua trang phục, ELIN FASHION nhận thấy rằng nhu cầu thời trang của phụ nữ hiện đại ngày càng đa dạng. Khách hàng không chỉ quan tâm đến kiểu dáng đẹp, hợp xu hướng mà còn chú trọng chất liệu, form dáng thoải mái và khả năng ứng dụng trong nhiều hoàn cảnh khác nhau.
+          </p>
+          <p class="text-sm sm:text-base text-[#4A252C] leading-relaxed">
+            Thay vì chạy theo những xu hướng thời trang nhất thời, ELIN FASHION lựa chọn tập trung vào những thiết kế hiện đại, trẻ trung và năng động, kết hợp sự chỉn chu trong lựa chọn chất liệu, form dáng và từng đường nét. Thương hiệu hướng đến việc mang lại những trang phục vừa có tính thẩm mỹ, vừa dễ dàng phối hợp khi đi học, đi làm, gặp gỡ bạn bè hay dạo phố.
+          </p>
+          <p class="text-sm sm:text-base text-[#4A252C] leading-relaxed">
+            Từ đó, ELIN FASHION ra đời với mong muốn trở thành người bạn đồng hành cùng phái đẹp trong việc xây dựng phong cách riêng, giúp mỗi cô gái luôn cảm thấy thoải mái, tự tin và tỏa sáng theo cách của mình.
+          </p>
+          <blockquote class="border-l-4 border-[#5C111E] pl-4 py-1 font-serif-title italic text-lg text-[#320810]">
+            “ELIN – Dịu dàng trong nét, cuốn hút trong gu.”
+          </blockquote>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div class="relative rounded-3xl overflow-hidden shadow-lg bg-[#FDF9F4] border border-[#E5D8C9] aspect-[4/5] flex flex-col justify-between p-4">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Poster ELIN FASHION" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://placehold.co/600x750/5C111E/FDF9F4?text=ELIN+FASHION'"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#320810]/90 via-[#320810]/20 to-transparent"></div>
+            <div class="relative z-10 self-end bg-[#FDF9F4]/95 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest text-[#5C111E]">ELIN ✦</div>
+            <div class="relative z-10 text-center space-y-1 pb-1">
+              <div class="font-serif-title font-bold text-3xl text-white tracking-wider">ELIN <span class="text-[#F2D2A9]">✦</span></div>
+              <div class="text-[10px] tracking-[0.28em] text-[#F2D2A9] uppercase">FASHION</div>
+              <p class="font-serif-title italic text-sm text-[#FDF9F4] pt-1">“ELIN – Dịu dàng trong nét, cuốn hút trong gu.”</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <div class="w-full bg-[#24181A] rounded-t-2xl p-2 shadow-xl border-2 border-[#4A0D18]">
+              <div class="bg-[#FDF9F4] rounded-lg overflow-hidden">
+                <div class="bg-[#FDF9F4] border-b border-[#E5D8C9] px-2.5 py-1.5 flex items-center justify-between">
+                  <span class="font-serif-title font-bold text-[9px] text-[#320810]">ELIN <span class="text-[#7F1B2C]">✦</span></span>
+                  <div class="flex gap-1.5 text-[6px] text-[#5C3A40] font-semibold">
+                    <span>Trang chủ</span><span>Sản phẩm</span><span>Giỏ hàng</span>
+                  </div>
+                </div>
+                <div class="bg-gradient-to-r from-[#5C111E] to-[#320810] text-[#FDF9F4] p-3 text-center space-y-1">
+                  <div class="text-[6px] tracking-widest text-[#F2D2A9] uppercase">Bộ sưu tập 2026</div>
+                  <div class="font-serif-title font-bold text-xs">Dịu dàng trong nét, cuốn hút trong gu</div>
+                  <div class="inline-block bg-[#F2D2A9] text-[#320810] text-[6px] font-bold px-2.5 py-0.5 rounded-full">KHÁM PHÁ NGAY</div>
+                </div>
+                <div class="bg-[#F5EDE3] border-y border-[#E5D8C9] py-1 px-2 text-center text-[6px] font-bold text-[#5C111E]">
+                  VOUCHER: <span class="underline">ELIN50</span> • GIẢM 50K CHO ĐƠN TỪ 599K
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 p-2 bg-[#FDF9F4]">
+                  <div class="bg-[#F5EDE3] rounded-md p-1 text-center space-y-0.5">
+                    <div class="h-10 rounded bg-[#5C111E]/20 flex items-center justify-center text-[6px] font-bold text-[#5C111E]">EL-Q001</div>
+                    <div class="text-[6px] font-bold text-[#320810] truncate">Jeans ống rộng</div>
+                    <div class="bg-[#5C111E] text-white text-[5px] py-0.5 rounded">259.000đ</div>
+                  </div>
+                  <div class="bg-[#F5EDE3] rounded-md p-1 text-center space-y-0.5">
+                    <div class="h-10 rounded bg-[#5C111E]/20 flex items-center justify-center text-[6px] font-bold text-[#5C111E]">EL-Q002</div>
+                    <div class="text-[6px] font-bold text-[#320810] truncate">Quần tây suông</div>
+                    <div class="bg-[#5C111E] text-white text-[5px] py-0.5 rounded">209.000đ</div>
+                  </div>
+                  <div class="bg-[#F5EDE3] rounded-md p-1 text-center space-y-0.5">
+                    <div class="h-10 rounded bg-[#5C111E]/20 flex items-center justify-center text-[6px] font-bold text-[#5C111E]">EL-D001</div>
+                    <div class="text-[6px] font-bold text-[#320810] truncate">Đầm yếm ren</div>
+                    <div class="bg-[#5C111E] text-white text-[5px] py-0.5 rounded">417.690đ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-[108%] h-2.5 bg-gradient-to-b from-[#D5C9C0] to-[#9E9188] rounded-b-xl shadow-md"></div>
+            <div class="text-[11px] font-semibold text-[#6B4B50] mt-2">Giao diện website ELIN FASHION</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-7 space-y-3 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-[#320810] text-[#FDF9F4] font-serif-title font-bold flex items-center justify-center">01</div>
+          <h3 class="font-serif-title font-bold text-2xl text-[#320810]">Sứ mệnh</h3>
+          <p class="text-sm text-[#4A252C] leading-relaxed">
+            ELIN FASHION mong muốn đồng hành cùng phụ nữ trên hành trình khám phá và khẳng định phong cách cá nhân, thông qua những thiết kế thời trang đẹp, chất lượng và phù hợp với nhịp sống hiện đại.
+          </p>
+        </div>
+        <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-7 space-y-3 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-[#5C111E] text-[#FDF9F4] font-serif-title font-bold flex items-center justify-center">02</div>
+          <h3 class="font-serif-title font-bold text-2xl text-[#320810]">Tầm nhìn</h3>
+          <p class="text-sm text-[#4A252C] leading-relaxed">
+            Trở thành thương hiệu thời trang nữ được yêu thích tại Việt Nam, nơi mỗi sản phẩm không chỉ đáp ứng nhu cầu mặc đẹp mà còn truyền cảm hứng về sự tự tin, thanh lịch và phong cách sống hiện đại.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="text-center">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Định hướng phát triển</div>
+          <h2 class="font-serif-title font-bold text-3xl text-[#320810] mt-1">Giá trị cốt lõi</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 space-y-2 shadow-sm">
+            <div class="text-xs font-bold text-[#7F1B2C]">01</div>
+            <h4 class="font-serif-title font-bold text-lg text-[#320810]">Tinh tế trong từng thiết kế</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Chú trọng từng đường nét, form dáng và chi tiết sản phẩm.</p>
+          </div>
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 space-y-2 shadow-sm">
+            <div class="text-xs font-bold text-[#7F1B2C]">02</div>
+            <h4 class="font-serif-title font-bold text-lg text-[#320810]">Chất lượng làm nền tảng</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Ưu tiên chất liệu tốt, sự thoải mái và tính ứng dụng.</p>
+          </div>
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 space-y-2 shadow-sm">
+            <div class="text-xs font-bold text-[#7F1B2C]">03</div>
+            <h4 class="font-serif-title font-bold text-lg text-[#320810]">Trẻ trung và sáng tạo</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Không ngừng cập nhật xu hướng, làm mới phong cách.</p>
+          </div>
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 space-y-2 shadow-sm">
+            <div class="text-xs font-bold text-[#7F1B2C]">04</div>
+            <h4 class="font-serif-title font-bold text-lg text-[#320810]">Tôn vinh vẻ đẹp riêng</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Giúp mỗi người phụ nữ tự tin thể hiện cá tính của mình.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-3xl p-7 sm:p-10 space-y-6 shadow-sm">
+        <div class="space-y-2">
+          <h2 class="font-serif-title font-bold text-3xl text-[#320810]">Cam kết chất lượng</h2>
+          <p class="text-sm text-[#5C3A40] max-w-3xl leading-relaxed">
+            ELIN FASHION luôn đặt chất lượng lên hàng đầu, từ khâu lựa chọn chất liệu đến hoàn thiện từng sản phẩm.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-[#5C111E] text-sm">Chọn lọc chất liệu</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Ưu tiên vải đẹp, thoáng mát, bền màu và an toàn cho làn da.</p>
+          </div>
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-[#5C111E] text-sm">Đường may chỉn chu</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Tỉ mỉ trong từng công đoạn hoàn thiện, kiểm tra kỹ lưỡng trước khi giao.</p>
+          </div>
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-[#5C111E] text-sm">Đúng mô tả &amp; form dáng</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Sản phẩm thực tế chuẩn hình ảnh, thiết kế tôn dáng và thoải mái khi mặc.</p>
+          </div>
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-[#5C111E] text-sm">Mua sắm tận tâm</h4>
+            <p class="text-xs text-[#5C3A40] leading-relaxed">Tư vấn nhiệt tình, hỗ trợ đổi trả linh hoạt giúp khách hàng luôn an tâm và hài lòng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SẢN PHẨM (25 SẢN PHẨM) ==================== -->
+    <section id="tab-products" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5D8C9] pb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Bộ sưu tập tinh tuyển</div>
+          <h1 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810] mt-1">Tất cả sản phẩm</h1>
+          <p class="text-sm text-[#6B4B50] mt-1">Bấm vào từng sản phẩm để xem chi tiết thông tin, gợi ý phối đồ, bảng size S–3XL và hướng dẫn bảo quản.</p>
+        </div>
+        <div id="product-count-badge" class="inline-flex items-center bg-[#F5EDE3] border border-[#E5D8C9] text-[#320810] text-xs font-bold px-4 py-2 rounded-full shrink-0">
+          Hiển thị 1–25 / 25 sản phẩm
+        </div>
+      </div>
+
+      <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#320810] mb-1.5">Tìm kiếm theo tên / mã SP</label>
+            <input id="filter-search" type="text" placeholder="Nhập tên hoặc mã (VD: EL-Q001)..." oninput="renderCatalogProducts()" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#5C111E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#320810] mb-1.5">Danh mục sản phẩm</label>
+            <select id="filter-category" onchange="syncCategoryChipsAndRender()" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#5C111E]">
+              <option value="ALL">Tất cả danh mục (25)</option>
+              <option value="BST Chân váy">BST Chân váy (5)</option>
+              <option value="BST Quần">BST Quần (5)</option>
+              <option value="BST Áo">BST Áo (5)</option>
+              <option value="BST Đầm">BST Đầm (5)</option>
+              <option value="BST Phong cách">BST Phong cách (5)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#320810] mb-1.5">Nhãn ưu đãi &amp; mới</label>
+            <select id="filter-tag" onchange="renderCatalogProducts()" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#5C111E]">
+              <option value="ALL">Tất cả sản phẩm</option>
+              <option value="Bán chạy">Bán chạy</option>
+              <option value="Mới">Mới</option>
+              <option value="Nổi bật">Nổi bật</option>
+              <option value="Khuyến mãi">Khuyến mãi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#320810] mb-1.5">Sắp xếp theo giá</label>
+            <select id="filter-sort" onchange="renderCatalogProducts()" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-[#5C111E]">
+              <option value="default">Mặc định</option>
+              <option value="asc">Giá thấp đến cao</option>
+              <option value="desc">Giá cao đến thấp</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button onclick="setCategoryFilter('ALL')" data-cat-chip="ALL" class="cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition">Tất cả</button>
+          <button onclick="setCategoryFilter('BST Chân váy')" data-cat-chip="BST Chân váy" class="cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition">BST Chân váy</button>
+          <button onclick="setCategoryFilter('BST Quần')" data-cat-chip="BST Quần" class="cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition">BST Quần</button>
+          <button onclick="setCategoryFilter('BST Áo')" data-cat-chip="BST Áo" class="cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition">BST Áo</button>
+          <button onclick="setCategoryFilter('BST Đầm')" data-cat-chip="BST Đầm" class="cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition">BST Đầm</button>
+          <button onclick="setCategoryFilter('BST Phong cách')" data-cat-chip="BST Phong cách" class="cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition">BST Phong cách</button>
+        </div>
+      </div>
+
+      <div id="catalog-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: GIỎ HÀNG & ĐẶT HÀNG ==================== -->
+    <section id="tab-cart" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5D8C9] pb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Hoàn tất đơn hàng</div>
+          <h1 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810] mt-1">Giỏ hàng &amp; Thông tin giao hàng</h1>
+        </div>
+        <button onclick="switchTab('products')" class="bg-[#F5EDE3] hover:bg-[#E5D8C9] text-[#320810] text-xs font-bold px-4 py-2.5 rounded-full transition shrink-0">
+          ← Tiếp tục mua sắm
+        </button>
+      </div>
+
+      <div id="cart-content-container"></div>
+    </section>
+
+    <!-- ==================== TAB 5: THANH TOÁN & THEO DÕI ĐƠN HÀNG ==================== -->
+    <section id="tab-checkout" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E5D8C9] pb-5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Xác nhận &amp; Tra cứu trực tuyến</div>
+          <h1 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810] mt-1">Thanh toán &amp; Theo dõi đơn hàng</h1>
+        </div>
+        <div class="inline-flex bg-[#F5EDE3] border border-[#E5D8C9] rounded-full p-1 shrink-0">
+          <button id="subtab-pay-btn" onclick="switchCheckoutSubtab('pay')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">1. Xác nhận &amp; Thanh toán</button>
+          <button id="subtab-track-btn" onclick="switchCheckoutSubtab('track')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">2. Theo dõi &amp; Hủy đơn hàng</button>
+        </div>
+      </div>
+
+      <div id="subtab-pay" class="space-y-6"></div>
+
+      <div id="subtab-track" class="hidden space-y-6">
+        <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E5D8C9]">
+            <div>
+              <h2 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810]">Đơn hàng của tôi</h2>
+              <p class="text-sm text-[#6B4B50] mt-1">Tra cứu theo mã đơn hoặc số điện thoại đặt hàng</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+              <input id="track-code" type="text" placeholder="Mã đơn (VD: ELIN-2026...)" class="bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#5C111E] uppercase" />
+              <input id="track-phone" type="text" placeholder="Số điện thoại đặt hàng" class="bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none focus:border-[#5C111E]" />
+              <button onclick="lookupOrder()" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+                Tra cứu
+              </button>
+            </div>
+          </div>
+
+          <div id="order-status-tabs" class="flex flex-wrap items-center gap-2"></div>
+          <div id="orders-list-container" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: QUẢN TRỊ (ADMIN DEMO) ==================== -->
+    <section id="tab-admin" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-7">
+      <div id="admin-content-container"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL CHI TIẾT SẢN PHẨM ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#2B070E]/65 backdrop-blur-sm p-4" onclick="if(event.target===this) closeProductModal()">
+    <div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#FDF9F4]/95 border border-[#E5D8C9] text-[#320810] hover:bg-[#5C111E] hover:text-white flex items-center justify-center font-bold transition shadow">✕</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ĐỎ BURGUNDY ĐẬM ==================== -->
+  <footer class="bg-[#320810] text-[#F5ECE4] mt-16 border-t border-[#5C111E]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Cột 1: Logo chữ đỏ nền trắng kem -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#FDF9F4] border border-[#F2D2A9]/60 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+              <img src="images/elin-logo.png" alt="ELIN FASHION Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <svg viewBox="0 0 60 60" class="w-10 h-10 hidden" fill="none">
+                <ellipse cx="30" cy="30" rx="22" ry="26" stroke="#5C111E" stroke-width="1.6"/>
+                <ellipse cx="30" cy="30" rx="19" ry="23" stroke="#5C111E" stroke-width="0.9"/>
+                <text x="15" y="34" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="600" fill="#5C111E">E</text>
+                <text x="27" y="42" font-family="'Playfair Display', Georgia, serif" font-size="22" font-style="italic" font-weight="500" fill="#5C111E">L</text>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif-title font-bold text-xl tracking-wide text-white">ELIN FASHION</div>
+              <div class="text-xs text-[#F2D2A9] italic">Dịu dàng trong nét, cuốn hút trong gu.</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#E4D3C8] leading-relaxed">
+            ELIN FASHION là thương hiệu thời trang nữ hiện đại, mang đến những thiết kế trẻ trung, năng động, được chăm chút tỉ mỉ từ chất liệu, form dáng thoải mái đến từng đường nét tinh tế.
+          </p>
+        </div>
+
+        <!-- Cột 2 -->
+        <div class="space-y-3 text-xs sm:text-sm">
+          <h3 class="font-serif-title font-bold text-lg text-[#F2D2A9]">Thông tin liên hệ</h3>
+          <p><strong class="text-white">Địa chỉ:</strong> Số 111 Nguyễn Khuyến, Quy Nhơn, Gia Lai</p>
+          <p><strong class="text-white">Email:</strong> elinfashion.@example.vn</p>
+          <p><strong class="text-white">Số điện thoại:</strong> 0900 541 6913</p>
+          <p><strong class="text-white">Thời gian hoạt động:</strong> 08:00 – 22:00 (Thứ Hai – Chủ Nhật)</p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs text-[#F2D2A9]">
+            <span class="hover:text-white cursor-pointer">Facebook</span>
+            <span>•</span>
+            <span class="hover:text-white cursor-pointer">Instagram</span>
+            <span>•</span>
+            <span class="hover:text-white cursor-pointer">Shopee</span>
+            <span>•</span>
+            <span class="hover:text-white cursor-pointer">TikTok Shop</span>
+          </div>
+        </div>
+
+        <!-- Cột 3: 4 Chính sách khách hàng -->
+        <div class="space-y-3">
+          <h3 class="font-serif-title font-bold text-lg text-[#F2D2A9]">Chính sách khách hàng</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-policy="return" onclick="setFooterPolicy('return')" class="policy-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#F2D2A9] text-[#320810]">Đổi trả</button>
+            <button data-policy="ship" onclick="setFooterPolicy('ship')" class="policy-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#5C111E] text-[#F5ECE4] hover:bg-[#7F1B2C]">Vận chuyển</button>
+            <button data-policy="privacy" onclick="setFooterPolicy('privacy')" class="policy-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#5C111E] text-[#F5ECE4] hover:bg-[#7F1B2C]">Bảo mật</button>
+            <button data-policy="care" onclick="setFooterPolicy('care')" class="policy-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#5C111E] text-[#F5ECE4] hover:bg-[#7F1B2C]">CSKH</button>
+          </div>
+          <div id="footer-policy-box" class="bg-[#4A0D18] border border-[#7F1B2C]/60 rounded-2xl p-3.5 text-[11px] sm:text-xs text-[#F5ECE4] leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- Khung Thông tin bài thực hành nhóm (dạng thẻ lưới 4 cột như ảnh mẫu) -->
+      <div class="bg-[#4A0D18]/80 border border-[#7F1B2C]/60 rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="space-y-2 border-b border-[#7F1B2C]/60 pb-4">
+          <h3 class="font-serif-title font-bold text-xl sm:text-2xl text-[#F2D2A9]">Thông tin bài thực hành nhóm</h3>
+          <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-[#E4D3C8]">
+            <span><strong class="text-white">Nhóm thực hiện:</strong> Nhóm 04</span>
+            <span><strong class="text-white">Môn học:</strong> Thương mại điện tử</span>
+            <span><strong class="text-white">Giảng viên hướng dẫn:</strong> T.S Vũ Thị Nữ</span>
+            <span><strong class="text-white">Liên hệ nhóm:</strong> baohannguyen0967@gmail.com • 0967191067</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm text-[#F5ECE4]">
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">1. Nguyễn Vinh Hạnh Giang</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">2. Trần Khánh Hà</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">3. Nguyễn Bảo Hân</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">4. Đỗ Thị Lệ Hiền</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">5. Lê Mỹ Kiều</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">6. Phan Thanh Kiều</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">7. Trương Thị Thu Mến</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">8. Mang Lê Yển Nhi</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">9. Mai Hoàng Phong</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">10. Nguyễn Công Thành</div>
+          <div class="bg-[#5C111E]/70 border border-[#7F1B2C]/50 rounded-xl px-3.5 py-2.5">11. Nguyễn Nam Thuận</div>
+        </div>
+      </div>
+
+      <div class="border-t border-[#5C111E] pt-6 text-center text-xs text-[#E4D3C8] space-y-1">
+        <p>© 2026 <strong class="text-[#F2D2A9]">ELIN FASHION</strong> — Dịu dàng trong nét, cuốn hút trong gu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- CẤU HÌNH ĐƯỜNG DẪN MÃ QR THANH TOÁN (SỬA TẠI ĐÂY) ----------
+    // Trong thư mục images/ gồm có 25 ảnh sản phẩm và 2 ảnh mã QR bên dưới.
+    // Bạn chỉ cần đổi tên file đúng hoặc thay bằng đường dẫn/link ảnh của bạn:
+    const QR_CONFIG = {
+      techcombank: 'images/qr-techcombank.png', // Đường dẫn mã QR ngân hàng Techcombank
+      zalopay: 'images/qr-zalopay.png'          // Đường dẫn mã QR ví điện tử ZaloPay
+    };
+
+    // ---------- HƯỚNG DẪN CHỌN SIZE MẶC ĐỊNH ----------
+    const SIZE_GUIDE_MAP = {
+      'XS': 'XS: <45kg (Eo 60–64cm)',
+      'S': 'S: 45–49kg (Eo 64–68cm)',
+      'M': 'M: 50–54kg (Eo 68–72cm)',
+      'L': 'L: 55–59kg (Eo 72–76cm)',
+      'XL': 'XL: 60–65kg (Eo 76–80cm)',
+      '2XL': '2XL: 66–70kg',
+      '3XL': '3XL: 71–75kg'
+    };
+
+    // ---------- DỮ LIỆU 25 SẢN PHẨM ĐẦY ĐỦ TỪ NỘI DUNG SẢN PHẨM.DOCX ----------
+    const PRODUCTS = [
+      // ======= BST CHÂN VÁY (5) =======
+      {
+        id: 1, code: 'EL-CV001', name: 'Chân váy xếp ly chấm bi cạp cao', category: 'BST Chân váy',
+        price: 187000, originalPrice: null, tags: ['Bán chạy', 'Mới'],
+        colors: ['Be', 'Đen', 'Nâu'], sizes: ['S', 'M', 'L', 'XL'],
+        material: 'Kaki Hàn lì sang trọng, mềm mịn, đứng form (có quần bảo hộ bên trong).',
+        style: 'Trẻ trung, nữ tính, thanh lịch.',
+        design: 'Dáng chữ A xếp ly bản to đều nhau, cạp cao bản lớn ôm gọn vòng eo và tạo hiệu ứng đôi chân dài hơn.',
+        application: 'Đi học, đi làm, đi chơi, dạo phố, hẹn hò.',
+        pairing: ['Kết hợp cùng áo croptop, áo len ôm, áo sơ mi hoặc blazer tạo outfit casual hiện đại.'],
+        care: ['Giặt nhẹ với nước lạnh, tránh thuốc tẩy mạnh.', 'Phơi nơi thoáng mát.'],
+        shortDesc: 'Chân váy xếp ly chấm bi cạp cao bản lớn tôn dáng, kèm quần bảo hộ kín đáo.',
+        image: 'images/EL-CV001.png',
+        colorImages: {
+          'Be': 'images/EL-CV001-be.png',
+          'Đen': 'images/EL-CV001-den.png',
+          'Nâu': 'images/EL-CV001-nau.png'
+        }
+      },
+      {
+        id: 2, code: 'EL-CV002', name: 'Chân váy maxi cạp cao dáng xòe dài mềm rũ', category: 'BST Chân váy',
+        price: 249000, originalPrice: null, tags: ['Mới', 'Nổi bật'],
+        colors: ['Kem', 'Hồng Pastel'], sizes: ['S', 'M', 'L'],
+        material: 'Lụa satin mềm mại, bề mặt bóng nhẹ sang trọng.',
+        style: 'Trẻ trung, thanh lịch, nữ tính.',
+        design: 'Dáng maxi dài xòe nhẹ, cạp cao ôm gọn vòng eo, đường cắt may tinh tế rũ đẹp.',
+        application: 'Đi làm, đi chơi, hẹn hò, du lịch, dự tiệc nhẹ.',
+        pairing: ['Phối cùng áo sơ mi công sở, áo thun basic, áo kiểu hoặc áo hai dây.'],
+        care: ['Giặt tay hoặc giặt chế độ nhẹ.', 'Phơi nơi thoáng mát, ủi ở nhiệt độ thấp hoặc hơi nước.'],
+        shortDesc: 'Dáng maxi cạp cao xòe nhẹ mềm rũ, chất lụa satin sang trọng.',
+        image: 'images/EL-CV002.png',
+        colorImages: {
+          'Kem': 'images/EL-CV002-kem.png',
+          'Hồng Pastel': 'images/EL-CV002-hong-pastel.png'
+        }
+      },
+      {
+        id: 3, code: 'EL-CV003', name: 'Chân váy ngắn linen cạp trễ phối ren buộc nơ', category: 'BST Chân váy',
+        price: 199000, originalPrice: null, tags: ['Nổi bật'],
+        colors: ['Trắng', 'Đen', 'Kem'], sizes: ['S', 'M', 'L'],
+        material: 'Vải linen cao cấp mềm nhẹ, thoáng mát (kèm quần bảo hộ bên trong).',
+        style: 'Basic, nữ tính, thanh lịch, trẻ trung.',
+        design: 'Dáng ngắn cạp chun co giãn phối ren tinh tế kết hợp điểm nhấn buộc nơ xinh xắn.',
+        application: 'Đi chơi, dạo phố, cà phê, du lịch.',
+        pairing: ['Dễ kết hợp cùng áo thun, áo sơ mi, áo kiểu hoặc croptop.'],
+        care: ['Lộn trái khi giặt, ủi ở nhiệt độ thấp.'],
+        shortDesc: 'Vải linen thoáng mát phối ren buộc nơ xinh xắn, kèm quần bảo hộ.',
+        image: 'images/EL-CV003.png',
+        colorImages: {
+          'Trắng': 'images/EL-CV003-trang.png',
+          'Đen': 'images/EL-CV003-den.png',
+          'Kem': 'images/EL-CV003-kem.png'
+        }
+      },
+      {
+        id: 4, code: 'EL-CV004', name: 'Chân váy Marci Skirt xòe dài voan mềm kẻ caro', category: 'BST Chân váy',
+        price: 209000, originalPrice: null, tags: ['Bán chạy', 'Mới'],
+        colors: ['Hồng', 'Xanh dương'], sizes: ['S', 'M'],
+        material: 'Voan Chiffon cao cấp mềm, nhẹ, thoáng mát.',
+        style: 'Hàn Quốc, Vintage, Tiểu thư, Casual.',
+        design: 'Xếp ly mềm mại họa tiết caro, độ dài khoảng 92cm, cạp cao tôn dáng.',
+        application: 'Đi học, đi làm, đi chơi, du lịch, cà phê, chụp ảnh.',
+        pairing: ['Phối cùng áo thun, sơ mi, cardigan, croptop hoặc áo len mỏng.'],
+        care: ['Giặt tay hoặc giặt túi giặt ở chế độ nhẹ.', 'Ủi hơi nước ở nhiệt độ thấp.'],
+        shortDesc: 'Voan chiffon kẻ caro dáng xòe dài ~92cm, bay bổng thanh lịch.',
+        image: 'images/EL-CV004.png',
+        colorImages: {
+          'Hồng': 'images/EL-CV004-hong.png',
+          'Xanh dương': 'images/EL-CV004-xanh-duong.png'
+        }
+      },
+      {
+        id: 5, code: 'EL-CV005', name: 'Chân váy lụa Queen CV-TL nữ tính tôn dáng', category: 'BST Chân váy',
+        price: 199000, originalPrice: null, tags: ['Nổi bật', 'Bán chạy'],
+        colors: ['Hồng baby', 'Xanh Navy', 'Đỏ nâu', 'Xanh biếc'], sizes: ['S', 'M', 'L', 'XL'],
+        material: 'Lụa Queen mềm mại, bóng nhẹ, có quần trong & khóa kéo giọt nước sau lưng.',
+        style: 'Sang trọng, nữ tính, tối giản.',
+        design: 'Form ôm eo tôn dáng, dễ mặc và phù hợp nhiều dáng người.',
+        application: 'Đi chơi, cafe, hẹn hò, du lịch, dự tiệc hoặc chụp ảnh.',
+        pairing: ['Phối cùng áo kiểu, túi xách nhỏ và giày cao gót hoặc búp bê.'],
+        care: ['Giặt nhẹ, hạn chế vắt mạnh và tránh nhiệt độ cao.'],
+        shortDesc: 'Chất lụa Queen mềm nhẹ có quần trong và khóa kéo giọt nước tinh tế.',
+        image: 'images/EL-CV005.png',
+        colorImages: {
+          'Hồng baby': 'images/EL-CV005-hong-baby.png',
+          'Xanh Navy': 'images/EL-CV005-xanh-navy.png',
+          'Đỏ nâu': 'images/EL-CV005-do-nau.png',
+          'Xanh biếc': 'images/EL-CV005-xanh-biec.png'
+        }
+      },
+
+      // ======= BST QUẦN (5) =======
+      {
+        id: 6, code: 'EL-Q001', name: 'Quần jeans nữ ống rộng cạp cao – ELIN FASHION', category: 'BST Quần',
+        price: 259000, originalPrice: 359000, tags: ['Bán chạy', 'Khuyến mãi'],
+        colors: ['Xanh nhạt', 'Xanh đậm', 'Đen'], sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        material: 'Denim (vải jeans).',
+        style: 'Năng động, trẻ trung, cá tính, hiện đại.',
+        design: 'Quần jeans cạp cao, ống rộng dáng suông từ hông xuống gấu giúp định hình vòng eo và kéo dài đôi chân.',
+        application: 'Phù hợp đi học, đi làm, đi chơi, dạo phố hoặc gặp gỡ bạn bè.',
+        pairing: ['Phối với áo thun hoặc áo croptop.', 'Kết hợp cùng áo sơ mi thanh lịch.'],
+        care: ['Lộn trái quần trước khi giặt để hạn chế bạc màu.', 'Nên giặt riêng với đồ sáng màu.', 'Phơi nơi thoáng mát.'],
+        shortDesc: 'Quần jeans cạp cao, ống rộng dáng suông giúp định hình vòng eo và kéo dài đôi chân.',
+        sizeTable: {
+          headers: ['Size', 'Cân nặng', 'Chiều cao', 'Vòng eo', 'Vòng mông', 'Ngang đùi', 'Rộng ống', 'Dài quần'],
+          rows: [
+            ['XS', 'Dưới 42kg', 'Dưới 150cm', '64–66cm', '93cm', '29cm', '30cm', '96cm'],
+            ['S', 'Dưới 47kg', 'Dưới 160cm', '66–68cm', '95cm', '30cm', '31cm', '98cm'],
+            ['M', 'Dưới 55kg', 'Dưới 166cm', '70–72cm', '97cm', '31cm', '32cm', '100cm'],
+            ['L', 'Dưới 62kg', 'Dưới 171cm', '74–76cm', '99cm', '32cm', '33cm', '102cm'],
+            ['XL', 'Dưới 68kg', 'Dưới 176cm', '78–80cm', '102cm', '33cm', '34cm', '104cm']
+          ]
+        },
+        image: 'images/EL-Q001.png',
+        colorImages: {
+          'Xanh nhạt': 'images/EL-Q001-xanh-nhat.png',
+          'Xanh đậm': 'images/EL-Q001-xanh-dam.png',
+          'Đen': 'images/EL-Q001-den.png'
+        }
+      },
+      {
+        id: 7, code: 'EL-Q002', name: 'Quần tây nữ ống suông – ELIN FASHION', category: 'BST Quần',
+        price: 209000, originalPrice: null, tags: ['Nổi bật', 'Bán chạy'],
+        colors: ['Đen', 'Trắng', 'Ghi đậm'], sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        material: 'Gold nhật mềm rũ.',
+        style: 'Thanh lịch, hiện đại, tối giản và nữ tính.',
+        design: 'Quần tây ống suông tạo cảm giác gọn gàng, cân đối cho tổng thể trang phục.',
+        application: 'Phù hợp đi làm, đi học, gặp gỡ đối tác, dự sự kiện hoặc dạo phố.',
+        pairing: ['Phối cùng áo sơ mi công sở.', 'Kết hợp với áo kiểu hoặc áo blouse.'],
+        care: ['Ưu tiên giặt nhẹ để giữ form dáng.', 'Treo bằng móc để hạn chế nếp gấp.'],
+        shortDesc: 'Quần tây ống suông chất liệu Gold nhật mềm rũ, phom dáng thanh lịch.',
+        sizeTable: {
+          headers: ['Size', 'Cân nặng', 'Chiều cao', 'Vòng eo', 'Rộng ống', 'Dài quần'],
+          rows: [
+            ['XS', 'Dưới 47kg', '1m45–1m52', 'Dưới 64cm', '27–30cm', '102–103cm'],
+            ['S', 'Dưới 52kg', '1m48–1m57', 'Dưới 68cm', '27–30cm', '102–103cm'],
+            ['M', 'Dưới 56kg', '1m52–1m62', 'Dưới 72cm', '27–30cm', '102–103cm'],
+            ['L', 'Dưới 60kg', '1m55–1m67', 'Dưới 75cm', '27–30cm', '102–103cm'],
+            ['XL', 'Dưới 65kg', '1m58–1m70', 'Dưới 78cm', '27–30cm', '102–103cm']
+          ]
+        },
+        image: 'images/EL-Q002.png',
+        colorImages: {
+          'Đen': 'images/EL-Q002-den.png',
+          'Trắng': 'images/EL-Q002-trang.png',
+          'Ghi đậm': 'images/EL-Q002-ghi-dam.png'
+        }
+      },
+      {
+        id: 8, code: 'EL-Q003', name: 'Quần jeans nữ ống loe – ELIN FASHION', category: 'BST Quần',
+        price: 229000, originalPrice: 399000, tags: ['Khuyến mãi', 'Nổi bật'],
+        colors: ['Xanh nhạt', 'Be', 'Trắng', 'Xanh đậm'], sizes: ['S', 'M', 'L', 'XL'],
+        material: 'Denim (vải jeans) — Xuất xứ: Việt Nam.',
+        style: 'Cá tính, thời trang, nữ tính, retro, Y2K.',
+        design: 'Thiết kế ôm vừa phần eo và đùi, loe nhẹ từ đầu gối xuống gấu tạo hiệu ứng chân dài.',
+        application: 'Đi học, đi làm, đi chơi, dạo phố hoặc gặp gỡ bạn bè.',
+        pairing: ['Phối cùng áo croptop hoặc áo ôm để tôn dáng.', 'Kết hợp boots, cao gót hoặc sneaker.'],
+        care: ['Lộn trái khi giặt, tránh chất tẩy mạnh.'],
+        shortDesc: 'Ôm vừa eo và đùi, loe nhẹ từ gối xuống gấu mang hơi hướng retro, Y2K.',
+        sizeTable: {
+          headers: ['Size', 'Cân nặng', 'Chiều cao', 'Vòng eo', 'Vòng mông', 'Vòng đùi', 'Dài quần'],
+          rows: [
+            ['S', '40–45kg', '1m48–1m55', '60–64cm', '85–90cm', '53cm', '96–97cm'],
+            ['M', '46–50kg', '1m50–1m58', '65–68cm', '91–94cm', '55cm', '98–99cm'],
+            ['L', '51–56kg', '1m53–1m62', '69–72cm', '95–97cm', '56cm', '99–100cm'],
+            ['XL', '57–62kg', '1m55–1m65', '73–76cm', '98–100cm', '57cm', '101–102cm']
+          ]
+        },
+        image: 'images/EL-Q003.png',
+        colorImages: {
+          'Xanh nhạt': 'images/EL-Q003-xanh-nhat.png',
+          'Be': 'images/EL-Q003-be.png',
+          'Trắng': 'images/EL-Q003-trang.png',
+          'Xanh đậm': 'images/EL-Q003-xanh-dam.png'
+        }
+      },
+      {
+        id: 9, code: 'EL-Q004', name: 'Quần short kaki nữ – ELIN FASHION', category: 'BST Quần',
+        price: 109000, originalPrice: 229000, tags: ['Khuyến mãi', 'Bán chạy'],
+        colors: ['Nâu', 'Trắng', 'Đen'], sizes: ['S', 'M', 'L', 'XL'],
+        material: 'Kaki cotton.',
+        style: 'Trẻ trung, năng động, nữ tính và hiện đại.',
+        design: 'Dáng ngắn gọn gàng, bề mặt vải đứng dáng giúp giữ phom quần đẹp.',
+        application: 'Đi chơi, dạo phố, du lịch, cà phê.',
+        pairing: ['Phối cùng áo thun, croptop hoặc áo sơ mi nhẹ nhàng.'],
+        care: ['Giặt với nước ở nhiệt độ thường.'],
+        shortDesc: 'Quần short dáng ngắn chất liệu kaki cotton đứng phom, trẻ trung năng động.',
+        sizeTable: {
+          headers: ['Size', 'Cân nặng', 'Chiều cao', 'Vòng eo', 'Vòng mông'],
+          rows: [
+            ['S', '43–47kg', '1m48–1m55', '60–65cm', 'Dưới 88cm'],
+            ['M', '48–51kg', '1m50–1m58', '66–70cm', 'Dưới 90cm'],
+            ['L', '52–55kg', '1m53–1m62', '71–74cm', 'Dưới 94cm'],
+            ['XL', '56–59kg', '1m55–1m65', '75–80cm', 'Dưới 100cm']
+          ]
+        },
+        image: 'images/EL-Q004.png',
+        colorImages: {
+          'Nâu': 'images/EL-Q004-nau.png',
+          'Trắng': 'images/EL-Q004-trang.png',
+          'Đen': 'images/EL-Q004-den.png'
+        }
+      },
+      {
+        id: 10, code: 'EL-Q005', name: 'Quần cargo nữ túi hộp – ELIN FASHION', category: 'BST Quần',
+        price: 109000, originalPrice: 219000, tags: ['Mới', 'Khuyến mãi'],
+        colors: ['Đen', 'Be', 'Xanh rêu'], sizes: ['S', 'M', 'L'],
+        material: 'Kaki cotton.',
+        style: 'Cá tính, năng động, streetwear và hiện đại.',
+        design: 'Túi hộp đặc trưng hai bên ống quần, phom rộng thoải mái.',
+        application: 'Đi học, đi chơi, dạo phố, du lịch.',
+        pairing: ['Phối cùng áo thun form rộng, croptop hoặc áo hai dây.'],
+        care: ['Lộn trái khi giặt, tránh ánh nắng trực tiếp.'],
+        shortDesc: 'Quần cargo dáng rộng túi hộp hai bên, đậm chất streetwear năng động.',
+        sizeTable: {
+          headers: ['Size', 'Cân nặng', 'Chiều cao', 'Vòng eo', 'Vòng mông', 'Vòng đùi', 'Dài quần'],
+          rows: [
+            ['S', 'Dưới 45kg', '1m48–1m55', '64cm', '90cm', '53cm', '97cm'],
+            ['M', 'Dưới 50kg', '1m50–1m58', '68cm', '92cm', '55cm', '98cm'],
+            ['L', 'Dưới 55kg', '1m53–1m62', '72cm', '94cm', '57cm', '99cm']
+          ]
+        },
+        image: 'images/EL-Q005.png',
+        colorImages: {
+          'Đen': 'images/EL-Q005-den.png',
+          'Be': 'images/EL-Q005-be.png',
+          'Xanh rêu': 'images/EL-Q005-xanh-reu.png'
+        }
+      },
+
+      // ======= BST ÁO (5) =======
+      {
+        id: 11, code: 'EL-AT001', name: 'Áo kiểu nữ thô tay phồng cổ V phối vạt xếp ly thắt dây lưng', category: 'BST Áo',
+        price: 179000, originalPrice: 229000, tags: ['Bán chạy', 'Khuyến mãi'],
+        colors: ['Trắng'], sizes: ['S', 'M', 'L'],
+        material: 'Vải thô mềm không nhăn, không bám bụi.',
+        style: 'Nữ tính, thanh lịch, thời trang, công sở tiểu thư.',
+        design: 'Tay phồng bồng bềnh, cổ V thanh thoát, vạt xếp ly kèm dây lưng buộc xiết eo.',
+        application: 'Đi làm, đi chơi, hẹn hò, cafe, dạo phố.',
+        pairing: ['Phối với chân váy, quần tây công sở hoặc quần jeans trẻ trung.'],
+        care: ['Giặt nhẹ bằng nước lạnh, tránh chất tẩy mạnh.'],
+        shortDesc: 'Chất thô mềm không nhăn, tay phồng cổ V phối vạt xếp ly thắt dây lưng.',
+        sizeTable: {
+          headers: ['Size', 'Dài áo', 'Vòng 1', 'Cân nặng'],
+          rows: [
+            ['S', '56cm', '<86cm', '<50kg'],
+            ['M', '57cm', '<92cm', '<54kg'],
+            ['L', '58cm', '<98cm', '<58kg']
+          ]
+        },
+        image: 'images/EL-AT001.png',
+        colorImages: {
+          'Trắng': 'images/EL-AT001-trang.png'
+        }
+      },
+      {
+        id: 12, code: 'EL-AT002', name: 'Áo cổ yếm nữ sát nách cổ cao buộc sau dáng suông xòe', category: 'BST Áo',
+        price: 149000, originalPrice: 189000, tags: ['Mới', 'Nổi bật'],
+        colors: ['Xanh pastel', 'Hồng pastel'], sizes: ['S', 'M', 'L', 'XL'],
+        material: 'Lụa.',
+        style: 'Hàn Quốc, trẻ trung, nhẹ nhàng.',
+        design: 'Áo sát nách cổ cao buộc sau, dáng xòe mềm mại 2 tầng giúp che khuyết điểm vòng eo.',
+        application: 'Đi chơi, dạo phố, du lịch, cà phê hoặc chụp ảnh.',
+        pairing: ['Phối cùng quần short, chân váy, quần jeans hoặc quần ống rộng.'],
+        care: ['Giặt nhẹ tay, phơi trong bóng râm.'],
+        shortDesc: 'Cổ yếm sát nách lụa xòe 2 tầng gam pastel nhẹ nhàng, tiểu thư.',
+        sizeTable: {
+          headers: ['Size', 'Vai', 'Vòng ngực', 'Vòng eo', 'Vòng mông', 'Dài áo', 'Dài đầm'],
+          rows: [
+            ['S', '36cm', '82cm', '64cm', '88cm', '52cm', '88cm'],
+            ['M', '37cm', '86cm', '68cm', '92cm', '54cm', '90cm'],
+            ['L', '38cm', '90cm', '72cm', '96cm', '56cm', '92cm'],
+            ['XL', '39cm', '94cm', '76cm', '100cm', '58cm', '94cm']
+          ]
+        },
+        image: 'images/EL-AT002.png',
+        colorImages: {
+          'Xanh pastel': 'images/EL-AT002-xanh-pastel.png',
+          'Hồng pastel': 'images/EL-AT002-hong-pastel.png'
+        }
+      },
+      {
+        id: 13, code: 'EL-AT003', name: 'Áo sơ mi nữ giả hai mảnh phối ren trắng tay dài', category: 'BST Áo',
+        price: 199000, originalPrice: 229000, tags: ['Nổi bật'],
+        colors: ['Trắng'], sizes: ['S', 'M'],
+        material: 'Vải sơ mi phối ren.',
+        style: 'Hàn Quốc, thanh lịch, tiểu thư.',
+        design: 'Thiết kế giả hai mảnh tạo hiệu ứng layer độc đáo, tay lỡ có dây đai giữ tay áo.',
+        application: 'Đi làm, đi học, đi chơi, hẹn hò, cà phê.',
+        pairing: ['Phối cùng quần jeans ống rộng, quần âu hoặc chân váy chữ A.'],
+        care: ['Ưu tiên giặt nhẹ để bảo vệ chi tiết ren.', 'Sử dụng túi giặt khi giặt máy.'],
+        shortDesc: 'Sơ mi giả hai mảnh phối ren tinh tế, có dây đai giữ tay áo dáng rộng.',
+        sizeTable: {
+          headers: ['Size', 'Cân nặng', 'Chiều cao'],
+          rows: [
+            ['S', '40–50kg', '150–160cm'],
+            ['M', '50–60kg', '160–170cm']
+          ]
+        },
+        image: 'images/EL-AT003.png',
+        colorImages: {
+          'Trắng': 'images/EL-AT003-trang.png'
+        }
+      },
+      {
+        id: 14, code: 'EL-AT004', name: 'Áo yếm lụa nữ cổ chéo viền ren ôm eo đi tiệc', category: 'BST Áo',
+        price: 219000, originalPrice: 229000, tags: ['Mới'],
+        colors: ['Be', 'Đen'], sizes: ['S', 'M', 'L'],
+        material: 'Vải lụa mềm mại.',
+        style: 'Tiểu thư, thanh lịch, quyến rũ và sang trọng.',
+        design: 'Cổ chéo độc đáo phối viền ren tinh tế, dáng ôm eo siêu tôn dáng.',
+        application: 'Đi tiệc, hẹn hò, đi chơi, dạo phố.',
+        pairing: ['Phối cùng chân váy ngắn, chân váy satin hoặc quần tây ống rộng.'],
+        care: ['Ưu tiên giặt tay nhẹ nhàng, không dùng chất tẩy mạnh.'],
+        shortDesc: 'Lụa mềm mại phối viền ren và cổ chéo ôm eo sang trọng đi tiệc.',
+        sizeTable: {
+          headers: ['Size', 'Vòng 1', 'Vòng 2', 'Vòng 3'],
+          rows: [
+            ['S', '86cm', '66cm', '88cm'],
+            ['M', '90cm', '71cm', '90cm'],
+            ['L', '93cm', '74cm', '93cm']
+          ]
+        },
+        image: 'images/EL-AT004.png',
+        colorImages: {
+          'Be': 'images/EL-AT004-be.png',
+          'Đen': 'images/EL-AT004-den.png'
+        }
+      },
+      {
+        id: 15, code: 'EL-AT005', name: 'Áo thun kiểu nữ tay phối cách điệu trễ vai xẻ vai', category: 'BST Áo',
+        price: 159000, originalPrice: 199000, tags: ['Bán chạy'],
+        colors: ['Trắng', 'Vàng', 'Đen', 'Nâu'], sizes: ['S', 'M', 'L'],
+        material: 'Thun co giãn.',
+        style: 'Tiểu thư, nữ tính, Hàn Quốc, sang chảnh.',
+        design: 'Ôm body vừa phải, tay phối cách điệu, trễ vai xẻ vai phối khoen nổi bật.',
+        application: 'Đi chơi, cafe, hẹn hò, dạo phố, du lịch, chụp ảnh.',
+        pairing: ['Phối cùng quần jeans cạp cao, quần ống rộng hoặc chân váy.'],
+        care: ['Giặt nhẹ bằng nước mát, không dùng chất tẩy mạnh.'],
+        shortDesc: 'Áo thun ôm body trễ vai xẻ vai phối khoen cực kỳ sang chảnh.',
+        sizeTable: {
+          headers: ['Size', 'Vòng 1', 'Vòng 2', 'Vòng 3'],
+          rows: [
+            ['S', '86cm', '66cm', '88cm'],
+            ['M', '90cm', '71cm', '90cm'],
+            ['L', '93cm', '74cm', '93cm']
+          ]
+        },
+        image: 'images/EL-AT005.png',
+        colorImages: {
+          'Trắng': 'images/EL-AT005-trang.png',
+          'Vàng': 'images/EL-AT005-vang.png',
+          'Đen': 'images/EL-AT005-den.png',
+          'Nâu': 'images/EL-AT005-nau.png'
+        }
+      },
+
+      // ======= BST ĐẦM (5) =======
+      {
+        id: 16, code: 'EL-D001', name: 'Đầm yếm ren hoa sát nách phối voan sang chảnh', category: 'BST Đầm',
+        price: 417690, originalPrice: 459000, tags: ['Nổi bật', 'Khuyến mãi', 'Bán chạy'],
+        colors: ['Kem', 'Trắng'], sizes: ['S', 'M', 'L'],
+        material: 'Ren phối voan.',
+        style: 'Sang chảnh, tinh tế, quyến rũ.',
+        design: 'Đầm yếm ren hoa sát nách phối voan mềm mại tôn dáng gợi cảm.',
+        application: 'Dự tiệc, hẹn hò, lễ cưới, chụp ảnh.',
+        pairing: ['Phối cùng giày cao gót màu kem và túi xách mini.'],
+        care: ['Giặt tay nhẹ nhàng, ủi hơi nước.'],
+        shortDesc: 'Ren hoa tinh tế phối voan bay bổng, dịu dàng và sang trọng.',
+        sizeTable: {
+          headers: ['Size', 'Eo', 'Trọng lượng'],
+          rows: [
+            ['S', '58–65cm', '40–49kg'],
+            ['M', '65–70cm', '49–54kg'],
+            ['L', '70–78cm', '54–60kg']
+          ]
+        },
+        image: 'images/EL-D001.png',
+        colorImages: {
+          'Kem': 'images/EL-D001-kem.png',
+          'Trắng': 'images/EL-D001-trang.png'
+        }
+      },
+      {
+        id: 17, code: 'EL-D002', name: 'Đầm xòe mini vải goothun hai lớp cổ yếm đính nơ', category: 'BST Đầm',
+        price: 403200, originalPrice: 576000, tags: ['Khuyến mãi', 'Mới'],
+        colors: ['Đỏ', 'Trắng', 'Đen'], sizes: ['M', 'L'],
+        material: 'Goothun, Chiffon (dáng A-Line).',
+        style: 'Ngọt ngào, trẻ trung, đáng yêu.',
+        design: 'Hai lớp cổ yếm đính nơ, phom dáng A-Line xòe nhẹ (M eo 68, L eo 74).',
+        application: 'Đi chơi, tiệc sinh nhật, dạo phố, hẹn hò.',
+        pairing: ['Phối cùng giày Mary Jane hoặc cao gót quai mảnh.'],
+        care: ['Giặt nhẹ với nước lạnh, phơi trong bóng râm.'],
+        shortDesc: 'Hai lớp đứng phom xòe, cổ yếm đính nơ cực xinh có bigsize.',
+        image: 'images/EL-D002.png',
+        colorImages: {
+          'Đỏ': 'images/EL-D002-do.png',
+          'Trắng': 'images/EL-D002-trang.png',
+          'Đen': 'images/EL-D002-den.png'
+        }
+      },
+      {
+        id: 18, code: 'EL-D003', name: 'Đầm trễ vai dáng ngắn li eo bigsize che bụng tôn dáng', category: 'BST Đầm',
+        price: 397800, originalPrice: 468000, tags: ['Khuyến mãi', 'Nổi bật'],
+        colors: ['Đen', 'Đỏ', 'Trắng'], sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
+        material: 'Thô Hàn Kẻ (mềm, rũ, nhẹ, mịn nhẵn, mát).',
+        style: 'Công sở, dự tiệc, đi chơi.',
+        design: 'Thiết kế hoa phối tay, dáng ngắn li eo xòe giúp che bụng và tôn dáng.',
+        application: 'Dự tiệc, hẹn hò tối, dạo phố, công sở.',
+        pairing: ['Kết hợp cùng khuyên tai ngọc trai và túi cầm tay.'],
+        care: ['Giặt nhẹ, treo móc giữ nếp li.'],
+        shortDesc: 'Trễ vai thiết kế hoa phối tay, li eo bigsize S–3XL che bụng tôn dáng.',
+        sizeTable: {
+          headers: ['Size', 'Ngực (V1)', 'Eo (V2)', 'Mông (V3)'],
+          rows: [
+            ['S', '84cm', '68cm', '90cm'],
+            ['M', '88cm', '72cm', '94cm'],
+            ['L', '92cm', '76cm', '98cm'],
+            ['XL', '96cm', '80cm', '102cm'],
+            ['2XL', '100cm', '84cm', '106cm'],
+            ['3XL', '104cm', '88cm', '110cm']
+          ]
+        },
+        image: 'images/EL-D003.png',
+        colorImages: {
+          'Đen': 'images/EL-D003-den.png',
+          'Đỏ': 'images/EL-D003-do.png',
+          'Trắng': 'images/EL-D003-trang.png'
+        }
+      },
+      {
+        id: 19, code: 'EL-D004', name: 'Váy polo ôm body dáng ngắn xòe phối viền bèo', category: 'BST Đầm',
+        price: 288000, originalPrice: null, tags: ['Mới', 'Bán chạy'],
+        colors: ['Đỏ', 'Đen'], sizes: ['Freesize <55kg'],
+        material: 'Nỉ.',
+        style: 'Hàn Quốc, năng động, trẻ trung.',
+        design: 'Ngắn tay, phối viền bèo, đuôi xếp ly đính cúc cực xinh.',
+        application: 'Đi học, đi chơi, dạo phố, du lịch.',
+        pairing: ['Phối cùng sneaker trắng và tất cổ cao.'],
+        care: ['Giặt với nước mát, không ngâm thuốc tẩy.'],
+        shortDesc: 'Đầm mì nỉ polo ôm body dáng ngắn xòe phối viền bèo đính cúc.',
+        image: 'images/EL-D004.png',
+        colorImages: {
+          'Đỏ': 'images/EL-D004-do.png',
+          'Đen': 'images/EL-D004-den.png'
+        }
+      },
+      {
+        id: 20, code: 'EL-D005', name: 'Đầm maxi voan đi biển tà dài xếp ly hai dây cánh tiên', category: 'BST Đầm',
+        price: 385000, originalPrice: null, tags: ['Nổi bật'],
+        colors: ['Đỏ', 'Trắng'], sizes: ['M', 'L'],
+        material: 'Voan.',
+        style: 'Nhẹ nhàng, cao cấp, lãng mạn.',
+        design: 'Dáng tà dài xếp ly, hai dây cánh tiên bay bổng (M eo 68, L eo 74).',
+        application: 'Du lịch biển, nghỉ dưỡng, chụp ảnh ngoại cảnh.',
+        pairing: ['Phối cùng mũ cói rộng vành và sandal bệt.'],
+        care: ['Giặt tay nhẹ, tránh vắt mạnh.'],
+        shortDesc: 'Voan tà dài xếp ly hai dây cánh tiên lý tưởng cho chuyến đi biển.',
+        image: 'images/EL-D005.png',
+        colorImages: {
+          'Đỏ': 'images/EL-D005-do.png',
+          'Trắng': 'images/EL-D005-trang.png'
+        }
+      },
+
+      // ======= BST PHONG CÁCH (5 - KHÔNG TIỀN TỐ SET) =======
+      {
+        id: 21, code: 'EL-PC001', name: 'Bomber caro phối chân váy xếp ly', category: 'BST Phong cách',
+        price: 359000, originalPrice: 429000, tags: ['Nổi bật', 'Khuyến mãi'],
+        colors: ['Caro phối'], sizes: ['Freesize <60kg'],
+        material: 'Dạ.',
+        style: 'Vintage Hàn Quốc, trẻ trung, năng động.',
+        design: 'Áo khoác bomber dạ họa tiết caro kết hợp chân váy xếp ly nữ tính.',
+        application: 'Đi chơi, dạo phố, hẹn hò, chụp ảnh.',
+        pairing: ['Kết hợp boots cổ thấp, giày Mary Jane hoặc sneaker cùng phụ kiện tông đỏ, nâu.'],
+        care: ['Lộn trái sản phẩm trước khi giặt, không ngâm lâu, không giặt máy trong 10 ngày đầu.'],
+        shortDesc: 'Bản phối bomber dạ caro cá tính cùng chân váy xếp ly trẻ trung.',
+        image: 'images/EL-PC001.png',
+        colorImages: {
+          'Caro phối': 'images/EL-PC001-caro-phoi.png'
+        }
+      },
+      {
+        id: 22, code: 'EL-PC002', name: 'Áo khoác cổ sen + Chân váy xếp ly', category: 'BST Phong cách',
+        price: 399000, originalPrice: 528000, tags: ['Bán chạy', 'Khuyến mãi'],
+        colors: ['Tím than'], sizes: ['Freesize <55kg'],
+        material: 'Nỉ, chéo nhũ lót lụa, tapta 2 da.',
+        style: 'Tiểu thư, nữ sinh Hàn Quốc, dịu dàng.',
+        design: 'Áo khoác dài tay cổ sen kết hợp chân váy xếp ly dáng ngắn.',
+        application: 'Đi học, đi chơi, hẹn hò, dạo phố và chụp ảnh.',
+        pairing: ['Kết hợp với tất cao cổ, giày Mary Jane hoặc boots cổ thấp.'],
+        care: ['Pha loãng nước giặt trước khi dùng, khuyến khích giặt khô với đồ phối màu.'],
+        shortDesc: 'Áo khoác cổ sen duyên dáng phối chân váy xếp ly tôn dáng.',
+        image: 'images/EL-PC002.png',
+        colorImages: {
+          'Tím than': 'images/EL-PC002-tim-than.png'
+        }
+      },
+      {
+        id: 23, code: 'EL-PC003', name: 'Áo nỉ phối cổ sơ mi + Chân váy xếp ly', category: 'BST Phong cách',
+        price: 99000, originalPrice: null, tags: ['Bán chạy', 'Mới'],
+        colors: ['Ghi sáng', 'Ghi tối'], sizes: ['Freesize 40–65kg'],
+        material: 'Vải nỉ dày dặn (Xuất xứ: Việt Nam).',
+        style: 'Học đường Hàn Quốc, trẻ trung, đáng yêu.',
+        design: 'Áo nỉ tay dài phối cổ sơ mi có khóa kéo + chân váy xếp ly dáng xòe.',
+        application: 'Đi học, đi chơi, dạo phố.',
+        pairing: ['Kết hợp với sneaker, giày Mary Jane hoặc tất cao cổ.'],
+        care: ['Ưu tiên giặt tay, không dùng nước nóng, ủi hơi nước không quá 110°C.'],
+        shortDesc: 'Áo nỉ dày dặn phối cổ sơ mi có khóa kéo + chân váy xếp ly giữ nếp.',
+        image: 'images/EL-PC003.png',
+        colorImages: {
+          'Ghi sáng': 'images/EL-PC003-ghi-sang.png',
+          'Ghi tối': 'images/EL-PC003-ghi-toi.png'
+        }
+      },
+      {
+        id: 24, code: 'EL-PC004', name: 'Babydoll thô thêu + Chân váy xòe', category: 'BST Phong cách',
+        price: 199000, originalPrice: 259000, tags: ['Khuyến mãi', 'Mới'],
+        colors: ['Trắng', 'Đen'], sizes: ['Freesize 40–56kg'],
+        material: 'Vải voan mềm mịn 2 lớp.',
+        style: 'Vintage Hàn Quốc, nhẹ nhàng, dễ thương.',
+        design: 'Áo babydoll phối chi tiết thêu li ngực + chân váy dài dáng xòe (ngực <94cm, eo <88cm).',
+        application: 'Đi chơi, dạo phố, hẹn hò và chụp ảnh.',
+        pairing: ['Kết hợp với giày búp bê, Mary Jane hoặc sandal nữ tính.'],
+        care: ['Ưu tiên giặt tay, tránh chà xát mạnh bằng bàn chải, phơi nơi râm mát.'],
+        shortDesc: 'Áo babydoll voan 2 lớp phối thêu kết hợp chân váy xòe dáng dài.',
+        image: 'images/EL-PC004.png',
+        colorImages: {
+          'Trắng': 'images/EL-PC004-trang.png',
+          'Đen': 'images/EL-PC004-den.png'
+        }
+      },
+      {
+        id: 25, code: 'EL-PC005', name: 'Áo hai dây phối nơ + Cardigan voan', category: 'BST Phong cách',
+        price: 199000, originalPrice: 280000, tags: ['Bán chạy', 'Khuyến mãi'],
+        colors: ['Trắng kem phối đen'], sizes: ['Freesize <55kg'],
+        material: 'Vải voan mỏng nhẹ & chân váy chữ A.',
+        style: 'Hàn Quốc, coquette, tiểu thư, ulzzang.',
+        design: 'Bộ 3 món: áo hai dây phối nơ đen, cardigan dài tay mỏng nhẹ và chân váy ngắn chữ A chấm bi.',
+        application: 'Đi chơi, dạo phố, cà phê, hẹn hò, du lịch và chụp ảnh.',
+        pairing: ['Kết hợp cùng giày Mary Jane, tất cao cổ và túi xách mini.'],
+        care: ['Ưu tiên giặt tay hoặc giặt máy ở chế độ nhẹ, không ngâm lâu.'],
+        shortDesc: 'Bộ 3 món gồm áo hai dây phối nơ, cardigan voan và chân váy chấm bi.',
+        image: 'images/EL-PC005.png',
+        colorImages: {
+          'Trắng kem phối đen': 'images/EL-PC005-trang-kem-phoi-den.png'
+        }
+      }
+    ];
+
+    // ---------- STATE ----------
+    let currentTab = 'home';
+    let homeFilter = 'Bán chạy';
+    let selectedSizes = {};
+    let cart = JSON.parse(localStorage.getItem('elin_cart') || '[]');
+    let orders = JSON.parse(localStorage.getItem('elin_orders') || '[]');
+    let appliedVoucher = null;
+    let shippingInfo = { name: '', phone: '', address: '', note: '' };
+    let selectedPaymentMethod = 'COD'; // 'COD' | 'QR' | 'ZALOPAY'
+    let orderStatusFilter = 'Tất cả';
+    let trackingSearchCode = '';
+    let trackingSearchPhone = '';
+    let modalState = { productId: null, color: '', size: 'M', qty: 1 };
+    let isAdminLoggedIn = false;
+
+    const ORDER_STATUSES = [
+      'Tất cả',
+      'Chờ xác nhận',
+      'Chờ lấy hàng',
+      'Chờ giao hàng',
+      'Đã giao',
+      'Trả hàng',
+      'Đã hủy'
+    ];
+
+    // ---------- TIỆN ÍCH ----------
+    function formatVND(num) {
+      return Math.round(num).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function saveCart() {
+      localStorage.setItem('elin_cart', JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const total = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) badge.textContent = total;
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-800' : 'bg-[#320810]';
+      el.className = `${bg} text-[#FDF9F4] px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 border border-[#F2D2A9]/30 pointer-events-auto`;
+      el.innerHTML = `<span class="text-[#F2D2A9]">✦</span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function copyVoucherCode(code) {
+      const temp = document.createElement('textarea');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Đã sao chép mã "${code}"! Hãy dán vào ô mã giảm giá ở Giỏ hàng.`);
+    }
+
+    // ---------- CHUYỂN TAB ----------
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-[#320810]', 'text-[#FDF9F4]', 'text-[#320810]', 'hover:bg-[#F5EDE3]');
+        if (btn.dataset.nav === tab) {
+          btn.classList.add('bg-[#320810]', 'text-[#FDF9F4]');
+        } else {
+          btn.classList.add('text-[#320810]', 'hover:bg-[#F5EDE3]');
+        }
+      });
+
+      if (tab === 'home') renderHomeProducts();
+      if (tab === 'products') renderCatalogProducts();
+      if (tab === 'cart') renderCartPage();
+      if (tab === 'checkout') {
+        renderCheckoutPay();
+        renderOrderTrackingTabsAndList();
+      }
+      if (tab === 'admin') renderAdminPage();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function goToTrackingTab() {
+      switchTab('checkout');
+      switchCheckoutSubtab('track');
+    }
+
+    // ---------- TÌM KIẾM TỪ HEADER ----------
+    function handleHeaderSearch() {
+      const q = document.getElementById('header-search-input').value.trim();
+      document.getElementById('filter-search').value = q;
+      switchTab('products');
+      renderCatalogProducts();
+    }
+
+    function handleMobileSearch() {
+      const q = document.getElementById('mobile-search-input').value.trim();
+      document.getElementById('filter-search').value = q;
+      document.getElementById('mobile-menu').classList.add('hidden');
+      switchTab('products');
+      renderCatalogProducts();
+    }
+
+    // ---------- THẺ SẢN PHẨM ----------
+    function createProductCardHTML(p) {
+      const currentSize = selectedSizes[p.id] || 'M';
+      const primaryTag = p.tags[0] || '';
+      const hasDiscount = p.originalPrice && p.originalPrice > p.price;
+
+      return `
+        <div class="product-card bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden flex flex-col shadow-sm hover:shadow-lg transition duration-300">
+          <div class="product-img-wrap relative h-64 bg-white overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x750/5C111E/FDF9F4?text=${encodeURIComponent(p.code)}'"/>
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              ${primaryTag ? `<span class="bg-[#320810]/90 text-[#FDF9F4] text-[10px] font-bold px-2.5 py-1 rounded-full">${primaryTag}</span>` : ''}
+              ${hasDiscount ? `<span class="bg-[#7F1B2C] text-[#FDF9F4] text-[10px] font-bold px-2.5 py-1 rounded-full">Ưu đãi</span>` : ''}
+            </div>
+            <div class="absolute bottom-2.5 right-2.5 bg-[#FDF9F4]/92 backdrop-blur-sm border border-[#E5D8C9] text-[#320810] text-[9px] font-bold tracking-widest px-2.5 py-1 rounded-full shadow-sm">
+              ELIN FASHION ✦
+            </div>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-[#7F1B2C] font-semibold">
+                <span>${p.category}</span>
+                <span class="text-[#7A5A60] font-normal">${p.code}</span>
+              </div>
+              <h3 onclick="openProductModal(${p.id})" class="font-serif-title font-bold text-base text-[#320810] hover:text-[#7F1B2C] cursor-pointer line-clamp-2 min-h-[2.8rem]">
+                ${p.name}
+              </h3>
+              <p class="text-xs text-[#6B4B50] line-clamp-2">${p.shortDesc}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1 pt-1">
+              ${p.sizes.slice(0, 4).map(s => `
+                <button onclick="selectCardSize(${p.id}, '${s}', this)" class="size-btn-${p.id} text-[10px] font-bold px-2 py-1 rounded-lg border transition ${currentSize === s ? 'bg-[#320810] text-[#FDF9F4] border-[#320810]' : 'bg-[#FDF9F4] text-[#320810] border-[#D8C5B8] hover:border-[#5C111E]'}">${s}</button>
+              `).join('')}
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-[#E5D8C9]">
+              <div class="flex items-baseline justify-between">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-bold text-base text-[#5C111E]">${formatVND(p.price)}</span>
+                  ${hasDiscount ? `<span class="text-xs text-[#8C6A70] line-through">${formatVND(p.originalPrice)}</span>` : ''}
+                </div>
+                <span class="text-[10px] text-[#6B4B50]">${p.colors.length} màu</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="addToCartFromCard(${p.id})" class="bg-[#7F1B2C] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold py-2.5 rounded-xl transition">+ Thêm vào giỏ</button>
+                <button onclick="buyNowFromCard(${p.id})" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold py-2.5 rounded-xl transition">Mua ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCardSize(productId, size, btn) {
+      selectedSizes[productId] = size;
+      document.querySelectorAll(`.size-btn-${productId}`).forEach(el => {
+        el.className = `size-btn-${productId} text-[10px] font-bold px-2 py-1 rounded-lg border transition bg-[#FDF9F4] text-[#320810] border-[#D8C5B8] hover:border-[#5C111E]`;
+      });
+      btn.className = `size-btn-${productId} text-[10px] font-bold px-2 py-1 rounded-lg border transition bg-[#320810] text-[#FDF9F4] border-[#320810]`;
+    }
+
+    // ---------- TRANG CHỦ ----------
+    function setHomeFilter(tag) {
+      homeFilter = tag;
+      renderHomeProducts();
+    }
+
+    function renderHomeProducts() {
+      document.querySelectorAll('.home-filter-btn').forEach(btn => {
+        if (btn.dataset.homeFilter === homeFilter) {
+          btn.className = 'home-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-[#320810] text-[#FDF9F4] shadow-sm';
+        } else {
+          btn.className = 'home-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-[#F5EDE3] text-[#320810] border border-[#E5D8C9] hover:border-[#5C111E]';
+        }
+      });
+
+      const grid = document.getElementById('home-products-grid');
+      if (!grid) return;
+      const list = PRODUCTS.filter(p => p.tags.includes(homeFilter)).slice(0, 8);
+      grid.innerHTML = list.map(createProductCardHTML).join('');
+    }
+
+    function filterByCategoryAndGo(cat) {
+      document.getElementById('filter-category').value = cat;
+      document.getElementById('filter-tag').value = 'ALL';
+      switchTab('products');
+      syncCategoryChipsAndRender();
+    }
+
+    // ---------- TRANG SẢN PHẨM ----------
+    function setCategoryFilter(cat) {
+      document.getElementById('filter-category').value = cat;
+      syncCategoryChipsAndRender();
+    }
+
+    function syncCategoryChipsAndRender() {
+      const catEl = document.getElementById('filter-category');
+      const cat = catEl ? catEl.value : 'ALL';
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        if (chip.dataset.catChip === cat) {
+          chip.className = 'cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition bg-[#320810] text-[#FDF9F4]';
+        } else {
+          chip.className = 'cat-chip px-4 py-1.5 rounded-full text-xs font-semibold transition bg-[#FDF9F4] text-[#320810] border border-[#D8C5B8] hover:border-[#5C111E]';
+        }
+      });
+      renderCatalogProducts();
+    }
+
+    function renderCatalogProducts() {
+      const grid = document.getElementById('catalog-products-grid');
+      if (!grid) return;
+      const search = document.getElementById('filter-search').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const tag = document.getElementById('filter-tag').value;
+      const sort = document.getElementById('filter-sort').value;
+
+      let list = PRODUCTS.filter(p => {
+        const matchSearch = !search || p.name.toLowerCase().includes(search) || p.code.toLowerCase().includes(search) || p.category.toLowerCase().includes(search);
+        const matchCat = cat === 'ALL' || p.category === cat;
+        const matchTag = tag === 'ALL' || p.tags.includes(tag);
+        return matchSearch && matchCat && matchTag;
+      });
+
+      if (sort === 'asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'desc') list.sort((a, b) => b.price - a.price);
+
+      document.getElementById('product-count-badge').textContent = `Hiển thị ${list.length ? '1–' + list.length : '0'} / 25 sản phẩm`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-12 text-center space-y-2">
+          <div class="font-serif-title font-bold text-xl text-[#320810]">Không tìm thấy sản phẩm phù hợp</div>
+          <p class="text-xs text-[#6B4B50]">Hãy thử đổi từ khóa hoặc chọn lại bộ lọc danh mục nhé.</p>
+        </div>`;
+      } else {
+        grid.innerHTML = list.map(createProductCardHTML).join('');
+      }
+    }
+
+    // ---------- MODAL CHI TIẾT SẢN PHẨM ----------
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      modalState = { productId: p.id, color: p.colors[0], size: selectedSizes[p.id] || 'M', qty: 1 };
+      renderModalBody();
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderModalBody() {
+      const p = PRODUCTS.find(x => x.id === modalState.productId);
+      if (!p) return;
+      const hasDiscount = p.originalPrice && p.originalPrice > p.price;
+      const isFreesize = p.sizes.length > 0 && p.sizes.every(s => s.toLowerCase().includes('freesize'));
+      const matchedSizeGuides = p.sizes.map(s => SIZE_GUIDE_MAP[s]).filter(Boolean);
+
+      const sizeTableHTML = p.sizeTable ? `
+        <div class="pt-1">
+          <strong class="text-[#320810]">2. Bảng size chi tiết:</strong>
+          <div class="overflow-x-auto mt-1.5 rounded-xl border border-[#E5D8C9] bg-[#FDF9F4]">
+            <table class="w-full text-left border-collapse text-[10px] sm:text-[11px]">
+              <thead>
+                <tr class="bg-[#320810] text-[#FDF9F4]">
+                  ${p.sizeTable.headers.map(h => `<th class="py-1.5 px-2 font-bold whitespace-nowrap">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5D8C9]">
+                ${p.sizeTable.rows.map(row => `
+                  <tr class="hover:bg-[#F5EDE3]/60">
+                    ${row.map((cell, ci) => `<td class="py-1.5 px-2 whitespace-nowrap ${ci === 0 ? 'font-bold text-[#5C111E]' : ''}">${cell}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : isFreesize ? `
+        <div>
+          <strong class="text-[#320810]">2. Kích thước:</strong>
+          <span class="inline-block ml-1 bg-[#FDF9F4] border border-[#E5D8C9] rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#5C111E]">${p.sizes[0]}</span>
+        </div>
+      ` : `
+        <div>
+          <strong class="text-[#320810]">2. Hướng dẫn chọn size:</strong>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mt-1.5">
+            ${matchedSizeGuides.map(sz => `<div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-lg px-2 py-1 text-[11px] font-medium">${sz}</div>`).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-5 relative bg-white min-h-[300px] md:min-h-[520px] rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none overflow-hidden">
+            <img src="${(p.colorImages && p.colorImages[modalState.color]) || p.image}" alt="${p.name} - ${modalState.color}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='${p.image}'"/>
+            <span class="absolute top-4 left-4 bg-[#320810]/90 text-[#FDF9F4] text-xs font-bold tracking-widest px-3.5 py-1.5 rounded-full">ELIN FASHION ✦</span>
+          </div>
+
+          <div class="md:col-span-7 p-6 sm:p-7 space-y-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold text-[#7F1B2C]">
+                <span>${p.category}</span>
+                <span class="text-[#C8B2A6]">•</span>
+                <span class="text-[#6B4B50]">Mã SP: ${p.code}</span>
+              </div>
+              <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-[#320810] mt-1">${p.name}</h2>
+              <div class="flex items-baseline gap-3 mt-2">
+                <span class="font-bold text-2xl text-[#5C111E]">${formatVND(p.price)}</span>
+                ${hasDiscount ? `<span class="text-sm text-[#8C6A70] line-through">${formatVND(p.originalPrice)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-[#320810]">Màu sắc: <span class="font-normal text-[#7F1B2C]">${modalState.color}</span></div>
+              <div class="flex flex-wrap gap-2">
+                ${p.colors.map(c => `
+                  <button onclick="modalState.color='${c}'; renderModalBody()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${modalState.color === c ? 'bg-[#320810] text-[#FDF9F4] border-[#320810]' : 'bg-white text-[#320810] border-[#D8C5B8] hover:border-[#5C111E]'}">${c}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-[#320810]">Chọn kích thước:</div>
+              <div class="flex flex-wrap gap-2">
+                ${p.sizes.map(s => `
+                  <button onclick="modalState.size='${s}'; renderModalBody()" class="min-w-[46px] px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${modalState.size === s ? 'bg-[#320810] text-[#FDF9F4] border-[#320810]' : 'bg-white text-[#320810] border-[#D8C5B8] hover:border-[#5C111E]'}">${s}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <div class="inline-flex items-center bg-[#F5EDE3] border border-[#D8C5B8] rounded-xl overflow-hidden">
+                <button onclick="if(modalState.qty>1){modalState.qty--; renderModalBody()}" class="px-3 py-2 font-bold text-[#320810] hover:bg-[#E5D8C9]">−</button>
+                <span class="px-3.5 text-sm font-bold text-[#320810]">${modalState.qty}</span>
+                <button onclick="modalState.qty++; renderModalBody()" class="px-3 py-2 font-bold text-[#320810] hover:bg-[#E5D8C9]">+</button>
+              </div>
+              <button onclick="addToCartFromModal(false)" class="flex-1 bg-[#7F1B2C] hover:bg-[#5C111E] text-[#FDF9F4] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow">+ Thêm vào giỏ</button>
+              <button onclick="addToCartFromModal(true)" class="flex-1 bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition shadow">Mua ngay</button>
+            </div>
+
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-4 space-y-3 text-xs text-[#4A252C]">
+              <div><strong class="text-[#320810]">1. Chất liệu:</strong> ${p.material}</div>
+              <div><strong class="text-[#320810]">Thiết kế &amp; Kiểu dáng:</strong> ${p.design || p.shortDesc}</div>
+              <div><strong class="text-[#320810]">Phong cách:</strong> ${p.style}</div>
+              <div><strong class="text-[#320810]">Ứng dụng:</strong> ${p.application}</div>
+              <div>
+                <strong class="text-[#320810]">Gợi ý phối đồ:</strong>
+                <ul class="list-disc pl-4 mt-1 space-y-0.5">${(p.pairing || []).map(x => `<li>${x}</li>`).join('')}</ul>
+              </div>
+              ${sizeTableHTML}
+              <div>
+                <strong class="text-[#320810]">3. Hướng dẫn bảo quản:</strong>
+                <ul class="list-disc pl-4 mt-1 space-y-0.5">${(p.care || []).map(x => `<li>${x}</li>`).join('')}</ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- GIỎ HÀNG & MÃ GIẢM GIÁ ----------
+    function addToCart(product, size, color, qty = 1) {
+      const selectedImg = (product.colorImages && product.colorImages[color]) || product.image;
+      const idx = cart.findIndex(item => item.id === product.id && item.size === size && item.color === color);
+      if (idx > -1) {
+        cart[idx].qty += qty;
+      } else {
+        cart.push({
+          id: product.id, code: product.code, name: product.name,
+          price: product.price, image: selectedImg,
+          size, color, qty
+        });
+      }
+      saveCart();
+      showToast(`Đã thêm "${product.name}" (Size ${size}, màu ${color}) vào giỏ hàng!`);
+    }
+
+    function addToCartFromCard(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      addToCart(p, selectedSizes[id] || 'M', p.colors[0], 1);
+    }
+
+    function buyNowFromCard(id) {
+      addToCartFromCard(id);
+      switchTab('cart');
+    }
+
+    function addToCartFromModal(goCart) {
+      const p = PRODUCTS.find(x => x.id === modalState.productId);
+      if (!p) return;
+      addToCart(p, modalState.size, modalState.color, modalState.qty);
+      closeProductModal();
+      if (goCart) switchTab('cart');
+    }
+
+    function updateCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      renderCartPage();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveCart();
+      renderCartPage();
+    }
+
+    function calcTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      let discount = 0;
+      let isFreeShip = subtotal >= 199000;
+
+      if (appliedVoucher === 'FREESHIP') {
+        if (subtotal >= 199000) isFreeShip = true;
+      } else if (appliedVoucher === 'ELIN20' && subtotal >= 250000) {
+        discount = 20000;
+      } else if (appliedVoucher === 'ELIN50' && subtotal >= 500000) {
+        discount = 50000;
+      } else if (appliedVoucher === 'ELIN10' && subtotal >= 799000) {
+        discount = Math.min(subtotal * 0.1, 100000);
+      }
+
+      const shippingFee = cart.length === 0 ? 0 : (isFreeShip ? 0 : 25000);
+      const total = Math.max(0, subtotal - discount + shippingFee);
+      return { subtotal, discount, shippingFee, total, isFreeShip };
+    }
+
+    function applyVoucher() {
+      const code = document.getElementById('voucher-input').value.trim().toUpperCase();
+      const { subtotal } = calcTotals();
+
+      if (code === 'FREESHIP') {
+        if (subtotal >= 199000) { appliedVoucher = 'FREESHIP'; showToast('Áp dụng mã FREESHIP thành công!'); }
+        else { showToast('Mã FREESHIP chỉ áp dụng cho đơn từ 199.000đ.', 'error'); return; }
+      } else if (code === 'ELIN20') {
+        if (subtotal >= 250000) { appliedVoucher = 'ELIN20'; showToast('Áp dụng mã ELIN20 (giảm 20.000đ) thành công!'); }
+        else { showToast('Mã ELIN20 chỉ áp dụng cho đơn từ 250.000đ.', 'error'); return; }
+      } else if (code === 'ELIN50') {
+        if (subtotal >= 500000) { appliedVoucher = 'ELIN50'; showToast('Áp dụng mã ELIN50 (giảm 50.000đ) thành công!'); }
+        else { showToast('Mã ELIN50 chỉ áp dụng cho đơn từ 500.000đ.', 'error'); return; }
+      } else if (code === 'ELIN10') {
+        if (subtotal >= 799000) { appliedVoucher = 'ELIN10'; showToast('Áp dụng mã ELIN10 (giảm 10%, tối đa 100.000đ) thành công!'); }
+        else { showToast('Mã ELIN10 chỉ áp dụng cho đơn từ 799.000đ.', 'error'); return; }
+      } else {
+        appliedVoucher = null;
+        showToast('Mã không hợp lệ. Các mã khả dụng: FREESHIP, ELIN20, ELIN50, ELIN10.', 'error');
+      }
+      renderCartPage();
+    }
+
+    function renderCartPage() {
+      const container = document.getElementById('cart-content-container');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-12 sm:p-16 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[#320810] text-[#F2D2A9] flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+            </div>
+            <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-[#320810]">Giỏ hàng của bạn đang trống</h2>
+            <p class="text-sm text-[#6B4B50] max-w-md mx-auto">Hãy khám phá 25 thiết kế thời trang nữ của ELIN FASHION và chọn cho mình sản phẩm yêu thích nhé.</p>
+            <div class="pt-2">
+              <button onclick="switchTab('products')" class="bg-[#5C111E] hover:bg-[#320810] text-[#FDF9F4] px-7 py-3 rounded-2xl text-sm font-bold shadow transition">Quay lại mua sắm ngay</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const { subtotal, discount, shippingFee, total, isFreeShip } = calcTotals();
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Danh sách sản phẩm & Mã giảm giá -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between border-b border-[#E5D8C9] pb-3">
+                <h2 class="font-serif-title font-bold text-xl text-[#320810]">Sản phẩm trong giỏ (${cart.reduce((s, i) => s + i.qty, 0)})</h2>
+                <button onclick="if(confirm('Xóa toàn bộ sản phẩm trong giỏ hàng?')){cart=[];appliedVoucher=null;saveCart();renderCartPage();}" class="text-xs font-semibold text-red-800 hover:underline">Xóa tất cả</button>
+              </div>
+              <div class="space-y-3">
+                ${cart.map((item, idx) => `
+                  <div class="flex gap-3 sm:gap-4 bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl p-3 sm:p-4 items-center">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-white" onerror="this.src='https://placehold.co/200x240/5C111E/FDF9F4?text=${encodeURIComponent(item.code)}'" />
+                    <div class="flex-1 min-w-0 space-y-1">
+                      <div class="text-[11px] font-bold text-[#7F1B2C]">${item.code}</div>
+                      <h3 class="font-serif-title font-bold text-sm sm:text-base text-[#320810] truncate">${item.name}</h3>
+                      <div class="text-xs text-[#6B4B50]">Size: <strong class="text-[#320810]">${item.size}</strong> • Màu: <strong class="text-[#320810]">${item.color}</strong></div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span class="font-bold text-sm sm:text-base text-[#5C111E]">${formatVND(item.price)}</span>
+                        <div class="flex items-center gap-2">
+                          <div class="inline-flex items-center bg-[#F5EDE3] border border-[#D8C5B8] rounded-xl overflow-hidden">
+                            <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 font-bold text-[#320810] hover:bg-[#E5D8C9]">−</button>
+                            <span class="px-2.5 text-xs font-bold text-[#320810]">${item.qty}</span>
+                            <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 font-bold text-[#320810] hover:bg-[#E5D8C9]">+</button>
+                          </div>
+                          <button onclick="removeCartItem(${idx})" title="Xóa" class="p-1.5 rounded-lg text-red-800 hover:bg-red-50 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Ô nhập mã giảm giá -->
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-6 space-y-3 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif-title font-bold text-lg text-[#320810]">Mã giảm giá (Voucher)</h3>
+                <span class="text-[11px] text-[#6B4B50]">Mã gợi ý: <strong>FREESHIP</strong>, <strong>ELIN20</strong>, <strong>ELIN50</strong>, <strong>ELIN10</strong></span>
+              </div>
+              <div class="flex gap-2">
+                <input id="voucher-input" type="text" value="${appliedVoucher || ''}" placeholder="Nhập mã giảm giá..." class="flex-1 bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-4 py-2.5 text-sm outline-none focus:border-[#5C111E] uppercase" />
+                <button onclick="applyVoucher()" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">Áp dụng</button>
+              </div>
+              ${appliedVoucher ? `<div class="text-xs font-semibold text-green-800 flex items-center justify-between bg-green-50 border border-green-200 rounded-xl px-3 py-2"><span>✓ Đang áp dụng mã <strong>${appliedVoucher}</strong></span><button onclick="appliedVoucher=null; renderCartPage()" class="text-red-700 hover:underline">Gỡ mã</button></div>` : ''}
+            </div>
+          </div>
+
+          <!-- Thông tin giao hàng & Tóm tắt -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
+              <h2 class="font-serif-title font-bold text-xl text-[#320810]">Thông tin giao hàng</h2>
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div>
+                  <label class="block font-bold text-[#320810] mb-1">Họ và tên người nhận *</label>
+                  <input id="ship-name" type="text" value="${shippingInfo.name}" oninput="shippingInfo.name=this.value" placeholder="Ví dụ: Nguyễn Bảo Hân" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#5C111E]" />
+                </div>
+                <div>
+                  <label class="block font-bold text-[#320810] mb-1">Số điện thoại *</label>
+                  <input id="ship-phone" type="tel" value="${shippingInfo.phone}" oninput="shippingInfo.phone=this.value" placeholder="Ví dụ: 0900 123 456" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#5C111E]" />
+                </div>
+                <div>
+                  <label class="block font-bold text-[#320810] mb-1">Địa chỉ nhận hàng *</label>
+                  <textarea id="ship-address" rows="2" oninput="shippingInfo.address=this.value" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành..." class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#5C111E]">${shippingInfo.address}</textarea>
+                </div>
+                <div>
+                  <label class="block font-bold text-[#320810] mb-1">Ghi chú (tùy chọn)</label>
+                  <input id="ship-note" type="text" value="${shippingInfo.note}" oninput="shippingInfo.note=this.value" placeholder="Giao giờ hành chính, gọi trước khi giao..." class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#5C111E]" />
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-6 space-y-3 shadow-sm">
+              <h3 class="font-serif-title font-bold text-xl text-[#320810]">Tóm tắt đơn hàng</h3>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between"><span>Tạm tính</span><span class="font-semibold">${formatVND(subtotal)}</span></div>
+                ${discount > 0 ? `<div class="flex justify-between text-green-800"><span>Giảm giá (${appliedVoucher})</span><span class="font-bold">-${formatVND(discount)}</span></div>` : ''}
+                <div class="flex justify-between"><span>Phí vận chuyển</span><span class="${isFreeShip ? 'text-green-800 font-bold' : ''}">${isFreeShip ? 'Miễn phí' : formatVND(shippingFee)}</span></div>
+                ${!isFreeShip ? `<div class="text-[11px] text-[#7F1B2C] bg-[#FDF9F4] border border-[#E5D8C9] rounded-xl px-3 py-1.5">Mua thêm <strong>${formatVND(199000 - subtotal)}</strong> để được <strong>Freeship</strong>!</div>` : `<div class="text-[11px] text-green-800 bg-green-50 border border-green-200 rounded-xl px-3 py-1.5">✓ Đơn hàng của bạn đã đủ điều kiện <strong>Freeship</strong> (từ 199.000đ).</div>`}
+                <div class="flex justify-between font-bold text-lg text-[#320810] pt-2 border-t border-[#E5D8C9]"><span>Tổng thanh toán</span><span class="text-[#5C111E]">${formatVND(total)}</span></div>
+              </div>
+              <button onclick="proceedToCheckout()" class="w-full bg-[#5C111E] hover:bg-[#320810] text-[#FDF9F4] py-3.5 rounded-2xl text-sm font-bold shadow transition">
+                TIẾP TỤC THANH TOÁN →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function proceedToCheckout() {
+      const name = document.getElementById('ship-name')?.value.trim() || '';
+      const phone = document.getElementById('ship-phone')?.value.trim() || '';
+      const address = document.getElementById('ship-address')?.value.trim() || '';
+      const note = document.getElementById('ship-note')?.value.trim() || '';
+      shippingInfo = { name, phone, address, note };
+
+      if (!name || !phone || !address) {
+        showToast('Vui lòng điền đầy đủ Họ tên, Số điện thoại và Địa chỉ nhận hàng.', 'error');
+        return;
+      }
+      switchTab('checkout');
+      switchCheckoutSubtab('pay');
+    }
+
+    function switchCheckoutSubtab(sub) {
+      const payEl = document.getElementById('subtab-pay');
+      const trackEl = document.getElementById('subtab-track');
+      const payBtn = document.getElementById('subtab-pay-btn');
+      const trackBtn = document.getElementById('subtab-track-btn');
+      if (!payEl || !trackEl) return;
+
+      if (sub === 'track') {
+        payEl.classList.add('hidden');
+        trackEl.classList.remove('hidden');
+        payBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition text-[#320810] hover:bg-[#E5D8C9]';
+        trackBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-[#320810] text-[#FDF9F4] shadow-sm';
+        renderOrderTrackingTabsAndList();
+      } else {
+        trackEl.classList.add('hidden');
+        payEl.classList.remove('hidden');
+        trackBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition text-[#320810] hover:bg-[#E5D8C9]';
+        payBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-[#320810] text-[#FDF9F4] shadow-sm';
+        renderCheckoutPay();
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      renderCheckoutPay();
+    }
+
+    function renderCheckoutPay() {
+      const box = document.getElementById('subtab-pay');
+      if (!box) return;
+      if (cart.length === 0) {
+        box.innerHTML = `
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-12 text-center space-y-4">
+            <h2 class="font-serif-title font-bold text-2xl text-[#320810]">Chưa có sản phẩm để thanh toán</h2>
+            <p class="text-sm text-[#6B4B50]">Vui lòng thêm sản phẩm vào giỏ hàng trước khi tiến hành thanh toán.</p>
+            <button onclick="switchTab('products')" class="bg-[#5C111E] hover:bg-[#320810] text-[#FDF9F4] px-6 py-3 rounded-2xl text-sm font-bold shadow transition">Khám phá sản phẩm</button>
+          </div>
+        `;
+        return;
+      }
+
+      const { subtotal, discount, shippingFee, total, isFreeShip } = calcTotals();
+      const bankQrFallback = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`TECHCOMBANK|9968117025|NGUYEN BAO HAN|${total} VND|ELIN ${shippingInfo.phone}`)}`;
+      const zaloQrFallback = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=0068FF&bgcolor=FFFFFF&data=${encodeURIComponent(`ZALOPAY|NGUYEN BAO HAN|${total} VND|ELIN ${shippingInfo.phone}`)}`;
+
+      box.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 sm:p-8 space-y-4">
+            <h2 class="font-serif-title font-bold text-2xl text-[#320810]">Chọn phương thức thanh toán</h2>
+
+            <!-- 1. COD -->
+            <div onclick="selectPaymentMethod('COD')" class="flex items-start gap-3 bg-[#FDF9F4] border-2 ${selectedPaymentMethod === 'COD' ? 'border-[#5C111E] shadow-sm' : 'border-[#D8C5B8]'} rounded-2xl p-4 cursor-pointer transition">
+              <input type="radio" name="paymethod" ${selectedPaymentMethod === 'COD' ? 'checked' : ''} class="mt-1 accent-[#5C111E]" />
+              <div>
+                <div class="font-bold text-sm text-[#320810]">1. Thanh toán khi nhận hàng (COD)</div>
+                <div class="text-xs text-[#6B4B50]">Kiểm tra hàng trước khi thanh toán tiền mặt cho nhân viên giao hàng.</div>
+              </div>
+            </div>
+
+            <!-- 2. QR Code Techcombank -->
+            <div onclick="selectPaymentMethod('QR')" class="bg-[#FDF9F4] border-2 ${selectedPaymentMethod === 'QR' ? 'border-[#5C111E] shadow-sm' : 'border-[#D8C5B8]'} rounded-2xl p-4 cursor-pointer transition space-y-3">
+              <div class="flex items-start gap-3">
+                <input type="radio" name="paymethod" ${selectedPaymentMethod === 'QR' ? 'checked' : ''} class="mt-1 accent-[#5C111E]" />
+                <div>
+                  <div class="font-bold text-sm text-[#320810]">2. Thanh toán bằng ngân hàng</div>
+                  <div class="text-xs text-[#6B4B50]">Quét mã QR bằng ứng dụng ngân hàng để thanh toán nhanh chóng.</div>
+                </div>
+              </div>
+              ${selectedPaymentMethod === 'QR' ? `
+                <div class="pt-3 border-t border-[#E5D8C9] flex flex-col sm:flex-row items-center gap-4">
+                  <div class="bg-white p-2.5 rounded-2xl border border-[#D8C5B8] shadow-sm shrink-0">
+                    <img src="${QR_CONFIG.techcombank}" alt="Mã QR Techcombank" class="w-40 h-40 object-contain" onerror="this.onerror=null; this.src='${bankQrFallback}'"/>
+                  </div>
+                  <div class="text-xs space-y-1.5 text-[#4A252C]">
+                    <div class="font-bold text-[#5C111E] text-sm">Thông tin chuyển khoản Techcombank</div>
+                    <div><strong>Ngân hàng:</strong> Techcombank</div>
+                    <div><strong>Người nhận:</strong> NGUYỄN BẢO HÂN</div>
+                    <div><strong>Số tài khoản:</strong> <span class="font-mono font-bold text-[#320810]">9968117025</span></div>
+                    <div><strong>Số tiền:</strong> <span class="font-bold text-[#5C111E]">${formatVND(total)}</span></div>
+                    <div><strong>Nội dung CK:</strong> <span class="font-mono bg-[#F5EDE3] px-2 py-0.5 rounded font-bold">ELIN ${shippingInfo.phone || 'DH'}</span></div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 3. ZaloPay -->
+            <div onclick="selectPaymentMethod('ZALOPAY')" class="bg-[#FDF9F4] border-2 ${selectedPaymentMethod === 'ZALOPAY' ? 'border-[#0068FF] shadow-sm' : 'border-[#D8C5B8]'} rounded-2xl p-4 cursor-pointer transition space-y-3">
+              <div class="flex items-start gap-3">
+                <input type="radio" name="paymethod" ${selectedPaymentMethod === 'ZALOPAY' ? 'checked' : ''} class="mt-1 accent-[#0068FF]" />
+                <div class="flex items-center gap-2">
+                  <span class="bg-[#0068FF] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-lg">ZaloPay</span>
+                  <div class="font-bold text-sm text-[#320810]">3. Thanh toán bằng Ví điện tử ZaloPay</div>
+                </div>
+              </div>
+              ${selectedPaymentMethod === 'ZALOPAY' ? `
+                <div class="pt-3 border-t border-[#E5D8C9] flex flex-col sm:flex-row items-center gap-4">
+                  <div class="bg-[#0068FF] p-2.5 rounded-2xl shadow-sm shrink-0">
+                    <div class="bg-white p-1.5 rounded-xl">
+                      <img src="${QR_CONFIG.zalopay}" alt="Mã QR ZaloPay" class="w-36 h-36 object-contain" onerror="this.onerror=null; this.src='${zaloQrFallback}'"/>
+                    </div>
+                  </div>
+                  <div class="text-xs text-[#1E3A8A] space-y-1.5">
+                    <div class="font-bold text-sm text-[#0068FF]">Quét mã QR bằng ví ZaloPay</div>
+                    <div><strong>Ví nhận tiền:</strong> NGUYỄN BẢO HÂN</div>
+                    <div><strong>Số tiền:</strong> <strong>${formatVND(total)}</strong></div>
+                    <p>Mở ứng dụng <strong>ZaloPay</strong> → chọn <strong>Quét mã</strong> và xác nhận thanh toán cho <strong>ELIN FASHION</strong>.</p>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl p-4 text-xs sm:text-sm space-y-1 text-[#4A252C]">
+              <div><strong class="text-[#320810]">Người nhận:</strong> ${shippingInfo.name || '(Chưa nhập)'}</div>
+              <div><strong class="text-[#320810]">Số điện thoại:</strong> ${shippingInfo.phone || '(Chưa nhập)'}</div>
+              <div><strong class="text-[#320810]">Địa chỉ:</strong> ${shippingInfo.address || '(Chưa nhập)'}</div>
+            </div>
+
+            <button onclick="confirmPlaceOrder()" class="w-full bg-[#5C111E] hover:bg-[#320810] text-[#FDF9F4] py-3.5 rounded-2xl text-sm font-bold shadow transition">
+              XÁC NHẬN ĐẶT HÀNG
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-6 space-y-4">
+            <h3 class="font-serif-title font-bold text-xl text-[#320810]">Tóm tắt đơn hàng</h3>
+            <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+              ${cart.map(i => `
+                <div class="flex justify-between gap-3 text-xs border-b border-[#E5D8C9] pb-2">
+                  <div>
+                    <div class="font-bold text-[#320810]">${i.name}</div>
+                    <div class="text-[#6B4B50]">Size ${i.size} • ${i.color} × ${i.qty}</div>
+                  </div>
+                  <div class="font-bold text-[#5C111E] shrink-0">${formatVND(i.price * i.qty)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-1.5 text-sm pt-2">
+              <div class="flex justify-between"><span>Tạm tính</span><span>${formatVND(subtotal)}</span></div>
+              ${discount > 0 ? `<div class="flex justify-between text-green-800"><span>Giảm giá (${appliedVoucher})</span><span class="font-bold">-${formatVND(discount)}</span></div>` : ''}
+              <div class="flex justify-between"><span>Phí vận chuyển</span><span>${isFreeShip ? 'Miễn phí' : formatVND(shippingFee)}</span></div>
+              <div class="flex justify-between font-bold text-lg text-[#320810] pt-2 border-t border-[#E5D8C9]"><span>Tổng thanh toán</span><span class="text-[#5C111E]">${formatVND(total)}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmPlaceOrder() {
+      if (!shippingInfo.name || !shippingInfo.phone || !shippingInfo.address) {
+        showToast('Vui lòng quay lại Giỏ hàng nhập thông tin giao hàng.', 'error');
+        switchTab('cart');
+        return;
+      }
+      const methodLabel =
+        selectedPaymentMethod === 'QR' ? 'Chuyển khoản / Mã QR Techcombank' :
+        selectedPaymentMethod === 'ZALOPAY' ? 'Ví điện tử ZaloPay' :
+        'Thanh toán khi nhận hàng (COD)';
+
+      const { subtotal, discount, shippingFee, total } = calcTotals();
+      const orderCode = 'ELIN-2026' + Math.floor(1000 + Math.random() * 9000);
+      const newOrder = {
+        code: orderCode,
+        createdAt: new Date().toLocaleString('vi-VN'),
+        status: 'Chờ xác nhận',
+        method: methodLabel,
+        voucher: appliedVoucher,
+        shipping: { ...shippingInfo },
+        items: [...cart],
+        subtotal, discount, shippingFee, total
+      };
+      orders.unshift(newOrder);
+      localStorage.setItem('elin_orders', JSON.stringify(orders));
+
+      cart = [];
+      appliedVoucher = null;
+      saveCart();
+
+      document.getElementById('subtab-pay').innerHTML = `
+        <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-10 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-[#5C111E] text-[#FDF9F4] flex items-center justify-center text-2xl font-bold">✓</div>
+          <h2 class="font-serif-title font-bold text-3xl text-[#320810]">Đặt hàng thành công!</h2>
+          <p class="text-sm text-[#5C3A40]">Cảm ơn bạn đã mua sắm tại <strong>ELIN FASHION</strong>. Phương thức: <strong>${methodLabel}</strong></p>
+          <div class="inline-block bg-[#FDF9F4] border-2 border-[#5C111E] text-[#320810] font-mono font-bold text-2xl px-6 py-2.5 rounded-2xl">${orderCode}</div>
+          <p class="text-xs text-[#6B4B50]">Đơn hàng đang ở trạng thái <strong>Chờ xác nhận</strong>.</p>
+          <div class="pt-3 flex flex-wrap justify-center gap-3">
+            <button onclick="orderStatusFilter='Tất cả'; trackingSearchCode=''; trackingSearchPhone=''; switchCheckoutSubtab('track');" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] px-6 py-3 rounded-xl text-sm font-bold transition">Xem đơn hàng của tôi</button>
+            <button onclick="switchTab('products')" class="bg-[#FDF9F4] border border-[#D8C5B8] text-[#320810] px-6 py-3 rounded-xl text-sm font-bold transition">Tiếp tục mua sắm</button>
+          </div>
+        </div>
+      `;
+      showToast(`Đặt hàng thành công! Mã đơn: ${orderCode}`);
+    }
+
+    // ---------- THEO DÕI ĐƠN HÀNG ----------
+    function setOrderStatusFilter(status) {
+      orderStatusFilter = status;
+      trackingSearchCode = '';
+      trackingSearchPhone = '';
+      renderOrderTrackingTabsAndList();
+    }
+
+    function lookupOrder() {
+      trackingSearchCode = document.getElementById('track-code').value.trim().toUpperCase();
+      trackingSearchPhone = document.getElementById('track-phone').value.trim();
+      renderOrderTrackingTabsAndList();
+    }
+
+    function renderOrderTrackingTabsAndList() {
+      const tabsEl = document.getElementById('order-status-tabs');
+      const listEl = document.getElementById('orders-list-container');
+      if (!tabsEl || !listEl) return;
+
+      tabsEl.innerHTML = ORDER_STATUSES.map(status => {
+        const count = status === 'Tất cả' ? orders.length : orders.filter(o => o.status === status).length;
+        const active = orderStatusFilter === status;
+        return `
+          <button onclick="setOrderStatusFilter('${status}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+            active
+              ? 'bg-[#320810] text-[#FDF9F4] border-[#320810] shadow-sm'
+              : 'bg-[#FDF9F4] text-[#320810] border-[#E5D8C9] hover:border-[#5C111E]'
+          }">
+            ${status} (${count})
+          </button>
+        `;
+      }).join('');
+
+      let filtered = orders.filter(o => {
+        const matchTab = orderStatusFilter === 'Tất cả' || o.status === orderStatusFilter;
+        const matchCode = !trackingSearchCode || o.code.includes(trackingSearchCode);
+        const matchPhone = !trackingSearchPhone || (o.shipping && o.shipping.phone.includes(trackingSearchPhone));
+        return matchTab && matchCode && matchPhone;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl p-12 text-center text-sm text-[#6B4B50]">Chưa có đơn hàng ở mục này.</div>`;
+        return;
+      }
+
+      const steps = ['Chờ xác nhận', 'Chờ lấy hàng', 'Chờ giao hàng', 'Đã giao'];
+      listEl.innerHTML = filtered.map(order => {
+        const currentStepIdx = steps.indexOf(order.status);
+        const canCancel = order.status === 'Chờ xác nhận' || order.status === 'Chờ lấy hàng';
+        const canReturn = order.status === 'Đã giao';
+
+        return `
+          <div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap justify-between items-start gap-2 border-b border-[#E5D8C9] pb-3">
+              <div>
+                <div class="text-xs sm:text-sm text-[#6B4B50]">Mã đơn: <strong class="text-[#320810]">${order.code}</strong> • ${order.createdAt}</div>
+                <div class="text-xs text-[#6B4B50] mt-0.5">Thanh toán: <strong class="text-[#5C111E]">${order.method}</strong></div>
+                <div class="text-xs text-[#6B4B50] mt-0.5">Giao đến: ${order.shipping.name} (${order.shipping.phone}) — ${order.shipping.address}</div>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-bold ${
+                order.status === 'Đã hủy' ? 'bg-red-100 text-red-800' :
+                order.status === 'Trả hàng' ? 'bg-amber-100 text-amber-800' :
+                'bg-[#5C111E] text-[#FDF9F4]'
+              }">${order.status}</span>
+            </div>
+
+            ${currentStepIdx !== -1 ? `
+              <div class="grid grid-cols-4 gap-2 pt-1 pb-2">
+                ${steps.map((st, i) => `
+                  <div class="text-center space-y-1">
+                    <div class="h-1.5 rounded-full ${i <= currentStepIdx ? 'bg-[#5C111E]' : 'bg-[#E5D8C9]'}"></div>
+                    <div class="text-[10px] sm:text-xs font-semibold ${i <= currentStepIdx ? 'text-[#320810]' : 'text-[#9C8287]'}">${st}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              ${order.items.map(i => `<div class="flex justify-between"><span>${i.name} (Size ${i.size}, ${i.color}) × ${i.qty}</span><span class="font-bold text-[#5C111E]">${formatVND(i.price * i.qty)}</span></div>`).join('')}
+            </div>
+
+            <div class="flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-[#E5D8C9]">
+              <div class="font-bold text-base text-[#320810]">Tổng cộng: <span class="text-[#5C111E]">${formatVND(order.total)}</span></div>
+              <div class="flex gap-2">
+                ${canCancel ? `<button onclick="updateOrderStatus('${order.code}', 'Đã hủy')" class="bg-red-800 hover:bg-red-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Hủy đơn</button>` : ''}
+                ${canReturn ? `<button onclick="updateOrderStatus('${order.code}', 'Trả hàng')" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Yêu cầu trả hàng</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(code, newStatus) {
+      const idx = orders.findIndex(o => o.code === code);
+      if (idx === -1) return;
+      orders[idx].status = newStatus;
+      localStorage.setItem('elin_orders', JSON.stringify(orders));
+      showToast(`Đơn hàng ${code} đã cập nhật sang trạng thái "${newStatus}".`);
+      renderOrderTrackingTabsAndList();
+      if (currentTab === 'admin') renderAdminPage();
+    }
+
+    // ---------- TAB QUẢN TRỊ (ADMIN DEMO) ----------
+    function renderAdminPage() {
+      const container = document.getElementById('admin-content-container');
+      if (!isAdminLoggedIn) {
+        container.innerHTML = `
+          <div class="max-w-md mx-auto bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-8 space-y-5 shadow-sm mt-6">
+            <div class="text-center space-y-2">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-[#320810] text-[#F2D2A9] flex items-center justify-center text-2xl">⚙</div>
+              <h1 class="font-serif-title font-bold text-3xl text-[#320810]">Quản trị đơn hàng</h1>
+              <p class="text-xs text-[#6B4B50]">Vui lòng nhập mật khẩu để truy cập bảng điều khiển Admin.</p>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-[#320810] mb-1">Mật khẩu quản trị</label>
+                <input id="admin-password-input" type="password" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') handleAdminLogin()" class="w-full bg-[#FDF9F4] border border-[#D8C5B8] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#5C111E]" />
+              </div>
+              <button onclick="handleAdminLogin()" class="w-full bg-[#5C111E] hover:bg-[#320810] text-[#FDF9F4] py-3 rounded-2xl text-sm font-bold shadow transition">Đăng nhập Quản trị</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const totalOrders = orders.length;
+      const pendingCount = orders.filter(o => o.status === 'Chờ xác nhận').length;
+      const shippingCount = orders.filter(o => o.status === 'Chờ lấy hàng' || o.status === 'Chờ giao hàng').length;
+      const revenue = orders.filter(o => o.status !== 'Đã hủy' && o.status !== 'Trả hàng').reduce((s, o) => s + o.total, 0);
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5D8C9] pb-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#7F1B2C]">Admin Demo • ELIN FASHION</div>
+              <h1 class="font-serif-title font-bold text-3xl sm:text-4xl text-[#320810] mt-1">Bảng điều khiển quản trị đơn hàng</h1>
+            </div>
+            <button onclick="handleAdminLogout()" class="bg-[#FDF9F4] hover:bg-[#E5D8C9] border border-[#D8C5B8] text-[#320810] px-5 py-2.5 rounded-full text-xs font-bold transition shrink-0">
+              Đăng xuất
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5">
+              <div class="text-xs text-[#6B4B50] font-semibold">Tổng đơn hàng</div>
+              <div class="font-serif-title font-bold text-3xl text-[#320810] mt-1">${totalOrders}</div>
+            </div>
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5">
+              <div class="text-xs text-[#6B4B50] font-semibold">Chờ xác nhận</div>
+              <div class="font-serif-title font-bold text-3xl text-[#7F1B2C] mt-1">${pendingCount}</div>
+            </div>
+            <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-2xl p-5">
+              <div class="text-xs text-[#6B4B50] font-semibold">Đang xử lý / giao</div>
+              <div class="font-serif-title font-bold text-3xl text-[#5C111E] mt-1">${shippingCount}</div>
+            </div>
+            <div class="bg-[#320810] text-[#FDF9F4] rounded-2xl p-5">
+              <div class="text-xs text-[#F2D2A9] font-semibold">Doanh thu (tạm tính)</div>
+              <div class="font-serif-title font-bold text-2xl sm:text-3xl mt-1">${formatVND(revenue)}</div>
+            </div>
+          </div>
+
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-7 space-y-4">
+            <h2 class="font-serif-title font-bold text-2xl text-[#320810]">Quản lý &amp; Cập nhật trạng thái đơn</h2>
+            ${orders.length === 0 ? `
+              <div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl p-10 text-center text-sm text-[#6B4B50]">
+                Chưa có đơn hàng nào. Hãy đặt thử 1 đơn ở mục Sản phẩm &amp; Giỏ hàng để demo xác nhận đơn nhé!
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[720px]">
+                  <thead>
+                    <tr class="border-b border-[#D8C5B8] text-[#5C111E]">
+                      <th class="py-3 px-2 font-bold">Mã đơn / Thời gian</th>
+                      <th class="py-3 px-2 font-bold">Khách hàng</th>
+                      <th class="py-3 px-2 font-bold">Thanh toán &amp; Tổng</th>
+                      <th class="py-3 px-2 font-bold">Trạng thái</th>
+                      <th class="py-3 px-2 font-bold text-right">Cập nhật</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5D8C9]">
+                    ${orders.map(order => `
+                      <tr class="hover:bg-[#FDF9F4]/60">
+                        <td class="py-3 px-2">
+                          <div class="font-bold text-[#320810]">${order.code}</div>
+                          <div class="text-[11px] text-[#6B4B50]">${order.createdAt}</div>
+                        </td>
+                        <td class="py-3 px-2">
+                          <div class="font-semibold text-[#320810]">${order.shipping.name} • ${order.shipping.phone}</div>
+                          <div class="text-[11px] text-[#6B4B50] line-clamp-2 max-w-xs">${order.shipping.address}</div>
+                        </td>
+                        <td class="py-3 px-2">
+                          <div class="font-bold text-[#5C111E]">${formatVND(order.total)}</div>
+                          <div class="text-[11px] text-[#6B4B50]">${order.method}</div>
+                        </td>
+                        <td class="py-3 px-2">
+                          <select id="admin-status-${order.code}" class="bg-[#FDF9F4] border border-[#D8C5B8] rounded-lg px-2.5 py-1.5 text-xs font-semibold outline-none focus:border-[#5C111E]">
+                            ${ORDER_STATUSES.slice(1).map(st => `<option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-3 px-2 text-right">
+                          <button onclick="saveAdminOrderStatus('${order.code}')" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold px-3.5 py-1.5 rounded-lg transition">Lưu</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAdminLogin() {
+      const pw = document.getElementById('admin-password-input').value.trim();
+      if (pw === 'admin123') {
+        isAdminLoggedIn = true;
+        showToast('Đăng nhập Quản trị thành công!');
+        renderAdminPage();
+      } else {
+        showToast('Mật khẩu không đúng!', 'error');
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminLoggedIn = false;
+      showToast('Đã đăng xuất khỏi trang Quản trị.');
+      renderAdminPage();
+    }
+
+    function saveAdminOrderStatus(code) {
+      const sel = document.getElementById(`admin-status-${code}`);
+      if (!sel) return;
+      updateOrderStatus(code, sel.value);
+    }
+
+    // ---------- FOOTER: 4 CHÍNH SÁCH KHÁCH HÀNG MỚI NHẤT ----------
+    const POLICIES = {
+      return: {
+        title: '1. Chính sách đổi trả',
+        text: `<ul class="space-y-1 list-disc pl-4">
+          <li><strong>Thời gian áp dụng:</strong> Trong vòng 07 ngày kể từ ngày quý khách nhận được sản phẩm.</li>
+          <li><strong>Điều kiện:</strong> Còn nguyên tem mác, chưa qua sử dụng, chưa giặt ủi, không hư hỏng hoặc bám mùi lạ; lỗi do NSX hoặc giao nhầm mẫu/size; cần cung cấp <strong>video unbox</strong> rõ nét, không cắt ghép.</li>
+          <li><strong>Đổi size / mẫu:</strong> Hỗ trợ đổi sang size hoặc SP giá trị tương đương/cao hơn (khách thanh toán phí vận chuyển hai chiều).</li>
+          <li><strong>Chi phí:</strong> Shop chịu 100% phí vận chuyển nếu lỗi do NSX hoặc giao sai.</li>
+          <li><strong>Không áp dụng:</strong> Sản phẩm giảm giá sâu (thanh lý, xả kho) hoặc quá 07 ngày.</li>
+        </ul>`
+      },
+      ship: {
+        title: '2. Chính sách vận chuyển',
+        text: `<ul class="space-y-1 list-disc pl-4">
+          <li><strong>Phạm vi:</strong> Giao hàng toàn quốc.</li>
+          <li><strong>Thời gian dự kiến:</strong> Nội thành 1 – 2 ngày làm việc; ngoại thành và các tỉnh khác 3 – 5 ngày làm việc.</li>
+          <li><strong>Phí vận chuyển:</strong> Đồng giá 25.000đ – 30.000đ cho đơn tiêu chuẩn. <strong>Freeship</strong> cho đơn từ <strong>199.000đ</strong> trở lên.</li>
+          <li><strong>Kiểm tra hàng:</strong> Được kiểm tra ngoại quan gói hàng (số lượng, đúng mẫu, màu sắc) trước khi thanh toán. Chưa hỗ trợ mặc thử trước khi nhận hàng.</li>
+        </ul>`
+      },
+      privacy: {
+        title: '3. Chính sách bảo mật thông tin',
+        text: `<ul class="space-y-1 list-disc pl-4">
+          <li><strong>Mục đích:</strong> Chỉ thu thập thông tin cần thiết (họ tên, SĐT, địa chỉ, email) để xác nhận đơn, giao hàng, hỗ trợ đổi trả và thông báo ưu đãi khi được đồng ý.</li>
+          <li><strong>Cam kết:</strong> Tuyệt đối không mua bán, trao đổi hoặc chia sẻ thông tin cá nhân cho bên thứ ba (ngoại trừ đơn vị vận chuyển để giao nhận).</li>
+          <li><strong>Quyền khách hàng:</strong> Toàn quyền yêu cầu kiểm tra, cập nhật hoặc xóa thông tin cá nhân bất cứ lúc nào.</li>
+        </ul>`
+      },
+      care: {
+        title: '4. Chính sách chăm sóc khách hàng',
+        text: `<ul class="space-y-1 list-disc pl-4">
+          <li><strong>Kênh hỗ trợ:</strong> Hotline, Zalo, Fanpage Facebook, Instagram và chat trực tuyến Shopee/TikTok Shop.</li>
+          <li><strong>Thời gian:</strong> 08:00 – 22:00 tất cả các ngày trong tuần (kể cả Thứ 7 &amp; Chủ Nhật).</li>
+          <li><strong>Cam kết:</strong> Tư vấn tận tâm chọn size, chất liệu &amp; phối đồ; giải quyết mọi khiếu nại trong vòng <strong>24 giờ</strong>; ưu đãi đặc quyền khách hàng thân thiết.</li>
+        </ul>`
+      }
+    };
+
+    function setFooterPolicy(key) {
+      const p = POLICIES[key] || POLICIES.return;
+      document.querySelectorAll('.policy-btn').forEach(btn => {
+        if (btn.dataset.policy === key) {
+          btn.className = 'policy-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#F2D2A9] text-[#320810]';
+        } else {
+          btn.className = 'policy-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-[#5C111E] text-[#F5ECE4] hover:bg-[#7F1B2C]';
+        }
+      });
+      const box = document.getElementById('footer-policy-box');
+      if (box) {
+        box.innerHTML = `<div class="font-bold text-[#F2D2A9] mb-1">${p.title}</div><div>${p.text}</div>`;
+      }
+    }
+
+    // ---------- KHỞI TẠO ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCartBadge();
+      setFooterPolicy('return');
+      switchTab('home');
+      syncCategoryChipsAndRender();
+      renderOrderTrackingTabsAndList();
+    });
+  </script>
+</body>
+</html>
