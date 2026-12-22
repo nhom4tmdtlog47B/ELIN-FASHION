@@ -777,6 +777,9 @@
       zalopay: 'images/qr-zalopay.png'          // Đường dẫn mã QR ví điện tử ZaloPay
     };
 
+    // ---------- CẤU HÌNH FIREBASE REALTIME DATABASE (ĐỒNG BỘ ĐƠN HÀNG ĐA THIẾT BỊ) ----------
+    const FIREBASE_DB_URL = 'https://elin-fashion-default-rtdb.asia-southeast1.firebasedatabase.app';
+
     // ---------- HƯỚNG DẪN CHỌN SIZE MẶC ĐỊNH ----------
     const SIZE_GUIDE_MAP = {
       'XS': 'XS: <45kg (Eo 60–64cm)',
@@ -1375,6 +1378,49 @@
       updateCartBadge();
     }
 
+    // ---------- ĐỒNG BỘ ĐƠN HÀNG VỚI FIREBASE ----------
+    async function syncOrdersFromFirebase() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/orders.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          const list = Object.values(data).filter(Boolean);
+          list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          orders = list;
+          localStorage.setItem('elin_orders', JSON.stringify(orders));
+          if (currentTab === 'checkout') renderOrderTrackingTabsAndList();
+          if (currentTab === 'admin' && isAdminLoggedIn) renderAdminPage();
+        }
+      } catch (err) {
+        console.warn('Không thể tải đơn hàng từ Firebase:', err);
+      }
+    }
+
+    async function saveOrderToFirebase(order) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(order.code)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order)
+        });
+      } catch (err) {
+        console.warn('Lỗi lưu đơn hàng lên Firebase:', err);
+      }
+    }
+
+    async function updateOrderStatusInFirebase(code, newStatus) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(code)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+      } catch (err) {
+        console.warn('Lỗi cập nhật trạng thái trên Firebase:', err);
+      }
+    }
+
     function updateCartBadge() {
       const total = cart.reduce((sum, item) => sum + item.qty, 0);
       const badge = document.getElementById('cart-badge');
@@ -1424,8 +1470,12 @@
       if (tab === 'checkout') {
         renderCheckoutPay();
         renderOrderTrackingTabsAndList();
+        syncOrdersFromFirebase();
       }
-      if (tab === 'admin') renderAdminPage();
+      if (tab === 'admin') {
+        renderAdminPage();
+        syncOrdersFromFirebase();
+      }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2101,6 +2151,7 @@
       const orderCode = 'ELIN-2026' + Math.floor(1000 + Math.random() * 9000);
       const newOrder = {
         code: orderCode,
+        timestamp: Date.now(),
         createdAt: new Date().toLocaleString('vi-VN'),
         status: 'Chờ xác nhận',
         method: methodLabel,
@@ -2111,6 +2162,7 @@
       };
       orders.unshift(newOrder);
       localStorage.setItem('elin_orders', JSON.stringify(orders));
+      saveOrderToFirebase(newOrder);
 
       cart = [];
       appliedVoucher = null;
@@ -2230,6 +2282,7 @@
       if (idx === -1) return;
       orders[idx].status = newStatus;
       localStorage.setItem('elin_orders', JSON.stringify(orders));
+      updateOrderStatusInFirebase(code, newStatus);
       showToast(`Đơn hàng ${code} đã cập nhật sang trạng thái "${newStatus}".`);
       renderOrderTrackingTabsAndList();
       if (currentTab === 'admin') renderAdminPage();
@@ -2430,6 +2483,7 @@
       switchTab('home');
       syncCategoryChipsAndRender();
       renderOrderTrackingTabsAndList();
+      syncOrdersFromFirebase();
     });
   </script>
 </body>
