@@ -109,6 +109,7 @@
       height: 12px;
       border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
       animation: noelTwinkle 1.6s ease-in-out infinite alternate;
+    }
     /* ==================== TRANG TRÍ LỄ HỘI (BANNER PHONG CÁCH ELIN) ==================== */
     .elin-festival-stripes {
       background-image: repeating-linear-gradient(
@@ -470,32 +471,29 @@
         </div>
 
         <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-          <div class="relative rounded-3xl overflow-hidden shadow-lg border border-[#E5D8C9] aspect-[4/5] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F7F1EB] via-[#EFE6DC] to-[#E6D9CC]">
-            <!-- Hiệu ứng bóng nắng lá cây dịu nhẹ như ảnh mẫu -->
-            <div class="pointer-events-none absolute -top-10 -left-10 w-44 h-44 rounded-full bg-white/45 blur-2xl"></div>
-            <div class="pointer-events-none absolute inset-0 opacity-25" style="background-image: linear-gradient(125deg, transparent 0%, transparent 18%, #CBB8A6 18%, #CBB8A6 24%, transparent 24%, transparent 38%, #CBB8A6 38%, #CBB8A6 46%, transparent 46%, transparent 62%, #CBB8A6 62%, #CBB8A6 68%, transparent 68%);"></div>
-
-            <!-- Logo ELIN FASHION với đường lượn sóng & ngôi sao -->
-            <div class="relative z-10 w-full flex flex-col items-center justify-center space-y-2">
-              <svg viewBox="0 0 360 155" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo ELIN FASHION">
+          <div class="relative rounded-3xl overflow-hidden shadow-lg border border-[#E5D8C9] aspect-[4/5] flex flex-col items-center justify-center bg-gradient-to-br from-[#F7F1EB] via-[#EFE6DC] to-[#E6D9CC]">
+            <!-- Ưu tiên hiển thị ảnh banner logo màu bạn gửi (images/elin-logo-banner.jpg) -->
+            <img
+              src="images/elin-logo-banner.jpg"
+              alt="ELIN FASHION - Dịu dàng trong nét, cuốn hút trong gu"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Dự phòng hiển thị SVG logo nếu chưa có file ảnh -->
+            <div class="hidden relative z-10 w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2">
+              <div class="pointer-events-none absolute -top-10 -left-10 w-44 h-44 rounded-full bg-white/45 blur-2xl"></div>
+              <svg viewBox="0 0 360 155" class="relative z-10 w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo ELIN FASHION">
                 <text x="176" y="102" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="92" font-weight="600" letter-spacing="2" fill="#591C1B">ELIN</text>
-                <!-- Đường lượn sóng mềm mại cắt ngang chữ -->
                 <path d="M28 74 C76 46, 114 96, 152 84 C188 72, 212 34, 248 44" fill="none" stroke="#591C1B" stroke-width="3.2" stroke-linecap="round"/>
-                <!-- Ngôi sao 4 cánh góc phải trên chữ N -->
                 <path d="M286 12 Q286 30 304 30 Q286 30 286 48 Q286 30 268 30 Q286 30 286 12 Z" fill="#591C1B"/>
-                <!-- Dòng chữ FASHION -->
                 <text x="176" y="138" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="600" letter-spacing="10" fill="#591C1B">FASHION</text>
               </svg>
-
-              <!-- Đường kẻ ngang có hình thoi ở giữa -->
-              <div class="flex items-center justify-center gap-2 w-40 py-1">
+              <div class="relative z-10 flex items-center justify-center gap-2 w-40 py-1">
                 <span class="h-[1px] flex-1 bg-[#591C1B]/60"></span>
                 <span class="w-1.5 h-1.5 bg-[#591C1B] rotate-45"></span>
                 <span class="h-[1px] flex-1 bg-[#591C1B]/60"></span>
               </div>
-
-              <!-- Slogan -->
-              <p class="font-serif-title font-medium text-lg sm:text-xl leading-snug text-[#591C1B] pt-1">
+              <p class="relative z-10 font-serif-title font-medium text-lg sm:text-xl leading-snug text-[#591C1B] pt-1">
                 Dịu dàng trong nét,<br/>cuốn hút trong gu.
               </p>
             </div>
@@ -810,7 +808,7 @@
           <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-[#E4D3C8]">
             <span><strong class="text-white">Nhóm thực hiện:</strong> Nhóm 04</span>
             <span><strong class="text-white">Môn học:</strong> Thương mại điện tử</span>
-            <span><strong class="text-white">Giảng viên hướng dẫn:</strong> T.S Vũ Thị Nữ</span>
+            <span><strong class="text-white">Giảng viên hướng dẫn:</strong> TS. Vũ Thị Nữ</span>
             <span><strong class="text-white">Liên hệ nhóm:</strong> baohannguyen0967@gmail.com • 0967191067</span>
           </div>
         </div>
