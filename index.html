@@ -109,19 +109,19 @@
       height: 12px;
       border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
       animation: noelTwinkle 1.6s ease-in-out infinite alternate;
-      box-shadow: 0 0 8px currentColor;
-    }
-    @keyframes noelTwinkle {
-      0% { opacity: 0.45; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1.1); }
+    /* ==================== TRANG TRÍ LỄ HỘI (BANNER PHONG CÁCH ELIN) ==================== */
+    .elin-festival-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(242, 210, 169, 0.06) 0px,
+        rgba(242, 210, 169, 0.06) 8px,
+        transparent 8px,
+        transparent 20px
+      );
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-  <!-- ==================== HIỆU ỨNG NOEL (TUYẾT RƠI & ĐÈN) ==================== -->
-  <div id="noel-lights-bar" class="hidden" aria-hidden="true"></div>
-  <div id="noel-snow-layer" class="hidden" aria-hidden="true"></div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
@@ -202,6 +202,9 @@
 
     <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
     <section id="tab-home" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+      <!-- Banner Lễ Hội (Xmas / Tết) phong cách ELIN - do Admin bật/tắt -->
+      <div id="festival-banner-container" class="hidden"></div>
+
       <!-- Hero Banner nền trắng kem -->
       <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl overflow-hidden shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
@@ -2793,101 +2796,152 @@
     let currentThemeMode = storedTheme || (legacyNoel === 'true' ? 'xmas' : 'normal');
 
     function renderNoelDecorations() {
-      const snowLayer = document.getElementById('noel-snow-layer');
-      const lightsBar = document.getElementById('noel-lights-bar');
-      const toggleText = document.getElementById('noel-toggle-text');
-      const toggleIcon = document.getElementById('noel-toggle-icon');
-      const toggleBtn = document.getElementById('noel-toggle-btn');
-
-      if (!snowLayer || !lightsBar) return;
+      const bannerContainer = document.getElementById('festival-banner-container');
+      if (!bannerContainer) return;
 
       if (currentThemeMode === 'xmas') {
-        if (toggleIcon) toggleIcon.textContent = '❄️';
-        if (toggleText) toggleText.textContent = 'Xmas';
-        if (toggleBtn) {
-          toggleBtn.classList.add('border-[#9A7B56]', 'bg-[#F5EDE3]');
-          toggleBtn.classList.remove('border-[#E5D8C9]', 'bg-[#FDF9F4]', 'border-[#C81D25]', 'bg-[#FFF5F5]', 'text-[#9E141B]');
-        }
+        bannerContainer.classList.remove('hidden');
+        bannerContainer.innerHTML = `
+          <div class="relative rounded-3xl overflow-hidden shadow-lg bg-gradient-to-b from-[#4A0D18] via-[#5C111E] to-[#320810] border border-[#F2D2A9]/30 elin-festival-stripes">
+            <!-- Trang trí treo góc trên -->
+            <div class="absolute top-0 left-8 sm:left-16 flex flex-col items-center pointer-events-none opacity-90">
+              <div class="w-px h-10 bg-[#F2D2A9]/50"></div>
+              <div class="w-8 h-8 rounded-full bg-[#2E6F40] border-2 border-[#F2D2A9] flex items-center justify-center text-sm shadow">✦</div>
+            </div>
+            <div class="absolute top-0 right-8 sm:right-16 flex flex-col items-center pointer-events-none opacity-90">
+              <div class="w-px h-8 bg-[#F2D2A9]/50"></div>
+              <div class="w-7 h-7 rounded-full bg-[#F2D2A9] border-2 border-[#FDF9F4] flex items-center justify-center text-xs text-[#320810] shadow">❄</div>
+            </div>
 
-        snowLayer.classList.remove('hidden');
-        lightsBar.classList.remove('hidden');
+            <div class="relative z-10 px-6 sm:px-10 py-10 sm:py-12 text-center space-y-4">
+              <div class="inline-flex items-center gap-2 bg-[#320810]/70 border border-[#F2D2A9]/40 text-[#F2D2A9] px-4 py-1 rounded-full text-[11px] font-bold tracking-[0.22em] uppercase">
+                <span>🎄</span> ELIN XMAS 2026 <span>✦</span>
+              </div>
 
-        if (snowLayer.dataset.mode !== 'xmas') {
-          const symbols = ['❄', '❅', '•', '✦'];
-          let snowHTML = '';
-          for (let i = 0; i < 36; i++) {
-            const left = Math.random() * 100;
-            const size = 10 + Math.random() * 14;
-            const duration = 6 + Math.random() * 8;
-            const delay = Math.random() * 8;
-            const opacity = 0.55 + Math.random() * 0.45;
-            const sym = symbols[i % symbols.length];
-            snowHTML += `<span class="noel-flake" style="left:${left}%; font-size:${size}px; animation-duration:${duration}s; animation-delay:-${delay}s; opacity:${opacity};">${sym}</span>`;
-          }
-          snowLayer.innerHTML = snowHTML;
-          snowLayer.dataset.mode = 'xmas';
-        }
+              <h2 class="font-serif-title font-bold text-3xl sm:text-5xl text-[#FDF9F4] tracking-wide leading-tight drop-shadow">
+                <span class="text-[#F2D2A9]">MÙA LỄ HỘI</span><br/>
+                NHẬN BỘI QUÀ VUI
+              </h2>
 
-        if (lightsBar.dataset.mode !== 'xmas') {
-          const colors = ['#D9383A', '#F4C542', '#2E8B57', '#F2D2A9'];
-          let lightsHTML = '';
-          for (let i = 0; i < 24; i++) {
-            const c = colors[i % colors.length];
-            const delay = (i % 5) * 0.25;
-            lightsHTML += `<span class="noel-bulb" style="background:${c}; color:${c}; animation-delay:${delay}s;"></span>`;
-          }
-          lightsBar.innerHTML = lightsHTML;
-          lightsBar.dataset.mode = 'xmas';
-        }
+              <p class="text-xs sm:text-sm text-[#F5EDE3]/90 max-w-xl mx-auto">
+                Diện đồ xinh đón Giáng sinh cùng ELIN FASHION — ưu đãi đặc biệt và Freeship cho đơn từ 199.000đ.
+              </p>
+
+              <!-- Minh họa cây thông & hộp quà tối giản tông ELIN -->
+              <div class="flex items-end justify-center gap-3 sm:gap-5 pt-2 text-2xl sm:text-4xl select-none">
+                <span class="text-xl sm:text-2xl opacity-85">🛍️</span>
+                <span>🎁</span>
+                <span class="text-4xl sm:text-5xl drop-shadow-md">🎄</span>
+                <span>🎁</span>
+                <span class="text-xl sm:text-2xl opacity-85">🔔</span>
+              </div>
+
+              <div class="pt-2">
+                <button onclick="switchTab('products')" class="bg-[#F2D2A9] hover:bg-[#FDF9F4] text-[#320810] font-bold text-xs sm:text-sm px-7 py-3 rounded-2xl shadow-md transition">
+                  SẮM ĐỒ XMAS NGAY →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
       } else if (currentThemeMode === 'tet') {
-        if (toggleIcon) toggleIcon.textContent = '🌸';
-        if (toggleText) toggleText.textContent = 'Tết';
-        if (toggleBtn) {
-          toggleBtn.classList.add('border-[#C81D25]', 'bg-[#FFF5F5]', 'text-[#9E141B]');
-          toggleBtn.classList.remove('border-[#E5D8C9]', 'bg-[#FDF9F4]', 'border-[#9A7B56]', 'bg-[#F5EDE3]');
-        }
+        bannerContainer.classList.remove('hidden');
+        bannerContainer.innerHTML = `
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border-2 border-[#E5C293]/70 bg-[#FDF9F4]">
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[270px] sm:min-h-[300px]">
+              <!-- MẢNG TRÁI: Đỏ Burgundy + Hoa đào + Quạt giấy -->
+              <div class="relative md:col-span-3 bg-gradient-to-br from-[#7F1418] via-[#5C111E] to-[#320810] p-5 flex flex-col justify-between overflow-hidden min-h-[120px]">
+                <div class="absolute inset-0 elin-festival-stripes opacity-60 pointer-events-none"></div>
 
-        snowLayer.classList.remove('hidden');
-        lightsBar.classList.remove('hidden');
+                <!-- Lồng đèn nhỏ góc trên phải mảng trái -->
+                <div class="absolute top-0 right-4 flex flex-col items-center pointer-events-none">
+                  <div class="w-px h-5 bg-[#F2D2A9]"></div>
+                  <div class="w-6 h-8 rounded-full bg-gradient-to-b from-[#D92626] to-[#8C1111] border border-[#F2D2A9] shadow flex items-center justify-center text-[9px] text-[#F2D2A9] font-serif-title font-bold">福</div>
+                  <div class="w-0.5 h-3 bg-[#F2D2A9]"></div>
+                </div>
 
-        if (snowLayer.dataset.mode !== 'tet') {
-          const symbols = ['🌸', '🌼', '🧧', '✨', '•'];
-          const tetColors = ['#FF9BB3', '#F4C542', '#D9383A', '#F2D2A9'];
-          let tetHTML = '';
-          for (let i = 0; i < 32; i++) {
-            const left = Math.random() * 100;
-            const size = 12 + Math.random() * 12;
-            const duration = 7 + Math.random() * 7;
-            const delay = Math.random() * 8;
-            const opacity = 0.65 + Math.random() * 0.35;
-            const sym = symbols[i % symbols.length];
-            const col = tetColors[i % tetColors.length];
-            tetHTML += `<span class="noel-flake" style="left:${left}%; font-size:${size}px; color:${col}; animation-duration:${duration}s; animation-delay:-${delay}s; opacity:${opacity};">${sym}</span>`;
-          }
-          snowLayer.innerHTML = tetHTML;
-          snowLayer.dataset.mode = 'tet';
-        }
+                <!-- Vòng tròn họa tiết cổ điển + Hoa đào -->
+                <div class="relative z-10 flex items-start gap-2">
+                  <div class="w-20 h-20 rounded-full border-2 border-[#F2D2A9]/70 bg-[#320810]/30 flex items-center justify-center shadow-inner shrink-0">
+                    <span class="text-3xl select-none">🌸</span>
+                  </div>
+                  <div class="text-2xl -ml-5 mt-1 select-none drop-shadow">🌸</div>
+                </div>
 
-        if (lightsBar.dataset.mode !== 'tet') {
-          const colors = ['#D9383A', '#F4C542', '#FF6B6B', '#FFD166'];
-          let lightsHTML = '';
-          for (let i = 0; i < 24; i++) {
-            const c = colors[i % colors.length];
-            const delay = (i % 5) * 0.25;
-            lightsHTML += `<span class="noel-bulb" style="background:${c}; color:${c}; animation-delay:${delay}s;"></span>`;
-          }
-          lightsBar.innerHTML = lightsHTML;
-          lightsBar.dataset.mode = 'tet';
-        }
+                <!-- Quạt giấy & Biểu tượng Đinh Mùi tối giản -->
+                <div class="relative z-10 flex items-end justify-between pt-4 select-none">
+                  <div class="flex items-end -space-x-2">
+                    <div class="w-14 h-7 rounded-t-full bg-[#F2D2A9] border border-[#320810]/20 shadow-sm"></div>
+                    <div class="w-12 h-6 rounded-t-full bg-[#9E1B20] border border-[#F2D2A9]/50 shadow-sm"></div>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-[#FDF9F4]/95 border border-[#F2D2A9] flex items-center justify-center text-2xl shadow-md">
+                    🐐
+                  </div>
+                </div>
+              </div>
+
+              <!-- MẢNG GIỮA: Vàng Kem sang trọng + Thông điệp ELIN -->
+              <div class="relative md:col-span-6 bg-gradient-to-b from-[#F5E0C3] via-[#EBD0AC] to-[#DFBC8E] px-6 sm:px-8 py-8 flex flex-col items-center justify-center text-center space-y-3 border-y md:border-y-0 md:border-x border-[#5C111E]/20">
+                <!-- Họa tiết hoa văn nhỏ trên -->
+                <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-[#5C111E] uppercase">
+                  <span>✦</span> ELIN FASHION <span>✦</span>
+                </div>
+
+                <h2 class="font-serif-title font-bold text-3xl sm:text-4xl lg:text-[42px] text-[#5C111E] leading-[1.15] tracking-wide drop-shadow-sm">
+                  CHÚC MỪNG<br/>NĂM MỚI
+                </h2>
+
+                <div class="inline-flex items-center gap-2 bg-[#5C111E] text-[#FDF9F4] px-4 py-1 rounded-full text-xs font-bold tracking-[0.2em] uppercase shadow-sm">
+                  ĐINH MÙI 2027
+                </div>
+
+                <p class="text-xs sm:text-sm text-[#4A252C] max-w-md leading-relaxed">
+                  Diện thiết kế dịu dàng, cuốn hút cùng ELIN để rạng rỡ du xuân và đón trọn may mắn đầu năm.
+                </p>
+
+                <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+                  <button onclick="switchTab('products')" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] font-bold text-xs px-6 py-2.5 rounded-2xl shadow-md transition">
+                    KHÁM PHÁ BST XUÂN →
+                  </button>
+                  <span class="text-[11px] font-bold text-[#5C111E] bg-[#FDF9F4]/80 border border-[#5C111E]/25 px-3 py-2 rounded-2xl">
+                    Freeship đơn từ 199K
+                  </span>
+                </div>
+              </div>
+
+              <!-- MẢNG PHẢI: Đỏ Burgundy + Dây đồng xu + Hoa mai + Số 2027 -->
+              <div class="relative md:col-span-3 bg-gradient-to-bl from-[#7F1418] via-[#5C111E] to-[#320810] p-5 flex flex-col justify-between overflow-hidden min-h-[120px]">
+                <div class="absolute inset-0 elin-festival-stripes opacity-60 pointer-events-none"></div>
+
+                <!-- Dây treo đồng xu vàng & Lồng đèn -->
+                <div class="relative z-10 flex items-start justify-end gap-4 pointer-events-none">
+                  <div class="flex flex-col items-center">
+                    <div class="w-px h-8 bg-[#F2D2A9]"></div>
+                    <div class="w-6 h-6 rounded-full bg-[#F2D2A9] border border-[#5C111E] flex items-center justify-center shadow">
+                      <div class="w-2 h-2 bg-[#5C111E] rotate-45"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-center">
+                    <div class="w-px h-5 bg-[#F2D2A9]"></div>
+                    <div class="w-6 h-8 rounded-full bg-gradient-to-b from-[#D92626] to-[#8C1111] border border-[#F2D2A9] shadow flex items-center justify-center text-[9px] text-[#F2D2A9] font-serif-title font-bold">春</div>
+                    <div class="w-0.5 h-3 bg-[#F2D2A9]"></div>
+                  </div>
+                </div>
+
+                <!-- Hoa mai vàng & Số 2027 nổi bật -->
+                <div class="relative z-10 flex items-end justify-between gap-2 pt-4">
+                  <div class="text-2xl sm:text-3xl select-none drop-shadow">🌼</div>
+                  <div class="font-serif-title font-extrabold text-3xl sm:text-4xl text-[#F2D2A9] tracking-wider leading-none drop-shadow-md">
+                    2027
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
       } else {
-        if (toggleIcon) toggleIcon.textContent = '✦';
-        if (toggleText) toggleText.textContent = 'Bình thường';
-        if (toggleBtn) {
-          toggleBtn.classList.remove('border-[#9A7B56]', 'bg-[#F5EDE3]', 'border-[#C81D25]', 'bg-[#FFF5F5]', 'text-[#9E141B]');
-          toggleBtn.classList.add('border-[#E5D8C9]', 'bg-[#FDF9F4]');
-        }
-        snowLayer.classList.add('hidden');
-        lightsBar.classList.add('hidden');
+        bannerContainer.classList.add('hidden');
+        bannerContainer.innerHTML = '';
       }
     }
 
@@ -2907,8 +2961,8 @@
       localStorage.setItem('elin_theme_mode', currentThemeMode);
       renderNoelDecorations();
       const msg =
-        currentThemeMode === 'xmas' ? 'Đã bật giao diện Xmas! Giáng sinh an lành!' :
-        currentThemeMode === 'tet' ? 'Đã bật giao diện Tết! Chúc mừng năm mới!' :
+        currentThemeMode === 'xmas' ? 'Đã bật banner Xmas! Giáng sinh an lành!' :
+        currentThemeMode === 'tet' ? 'Đã bật banner Tết! Chúc mừng năm mới!' :
         'Đã chuyển về giao diện Bình thường.';
       showToast(msg);
       if (currentTab === 'admin' && isAdminLoggedIn) renderAdminPage();
