@@ -67,9 +67,61 @@
     .product-card:hover .product-img-wrap img {
       transform: scale(1.06);
     }
+
+    /* ==================== TRANG TRÍ NOEL (BẬT / TẮT) ==================== */
+    #noel-snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      overflow: hidden;
+    }
+    .noel-flake {
+      position: absolute;
+      top: -24px;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(92, 17, 30, 0.25);
+      user-select: none;
+      animation-name: noelFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes noelFall {
+      0% { transform: translateY(-5vh) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(108vh) translateX(-10px) rotate(360deg); }
+    }
+    #noel-lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 96;
+      overflow: hidden;
+    }
+    .noel-bulb {
+      width: 9px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      animation: noelTwinkle 1.6s ease-in-out infinite alternate;
+      box-shadow: 0 0 8px currentColor;
+    }
+    @keyframes noelTwinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HIỆU ỨNG NOEL (TUYẾT RƠI & ĐÈN) ==================== -->
+  <div id="noel-lights-bar" class="hidden" aria-hidden="true"></div>
+  <div id="noel-snow-layer" class="hidden" aria-hidden="true"></div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
@@ -117,6 +169,12 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z" stroke-linejoin="round"/><path d="M9 7a3 3 0 016 0" stroke-linecap="round"/></svg>
             <span class="hidden sm:inline">Giỏ hàng</span>
             <span id="cart-badge" class="bg-[#F2D2A9] text-[#320810] text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full inline-flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Nút Bật / Tắt Trang trí Noel -->
+          <button id="noel-toggle-btn" onclick="toggleNoelMode()" title="Bật / Tắt trang trí Noel" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5D8C9] bg-[#FDF9F4] hover:bg-[#F5EDE3] text-[#2B0D12] text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
+            <svg class="w-4 h-4 text-[#9A7B56] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 6l2-2m-2 2l-2-2M12 18l2 2m-2-2l-2 2M6 12l-2-2m2 2l-2 2M18 12l2-2m-2 2l2 2"/></svg>
+            <span id="noel-toggle-text">Noel: Tắt</span>
           </button>
 
           <!-- Nút Quản trị CHỈ CÓ ICON bánh răng -->
@@ -710,7 +768,7 @@
           <h3 class="font-serif-title font-bold text-lg text-[#F2D2A9]">Thông tin liên hệ</h3>
           <p><strong class="text-white">Địa chỉ:</strong> Số 111 Nguyễn Khuyến, Quy Nhơn, Gia Lai</p>
           <p><strong class="text-white">Email:</strong> elinfashion.@example.vn</p>
-          <p><strong class="text-white">Số điện thoại:</strong> 0900 541 6913</p>
+          <p><strong class="text-white">Số điện thoại:</strong> 0900 541 6913 – 0563501915</p>
           <p><strong class="text-white">Thời gian hoạt động:</strong> 08:00 – 22:00 (Thứ Hai – Chủ Nhật)</p>
           <div class="pt-2 flex flex-wrap gap-3 text-xs text-[#F2D2A9]">
             <span class="hover:text-white cursor-pointer">Facebook</span>
@@ -2710,6 +2768,72 @@
     }
 
     // ---------- KHỞI TẠO ----------
+    // ---------- TRANG TRÍ NOEL (BẬT / TẮT) ----------
+    let isNoelEnabled = localStorage.getItem('elin_noel_mode') === 'true';
+
+    function renderNoelDecorations() {
+      const snowLayer = document.getElementById('noel-snow-layer');
+      const lightsBar = document.getElementById('noel-lights-bar');
+      const toggleText = document.getElementById('noel-toggle-text');
+      const toggleBtn = document.getElementById('noel-toggle-btn');
+
+      if (!snowLayer || !lightsBar) return;
+
+      if (toggleText) toggleText.textContent = isNoelEnabled ? 'Noel: Bật' : 'Noel: Tắt';
+      if (toggleBtn) {
+        if (isNoelEnabled) {
+          toggleBtn.classList.add('border-[#9A7B56]', 'bg-[#F5EDE3]');
+          toggleBtn.classList.remove('border-[#E5D8C9]', 'bg-[#FDF9F4]');
+        } else {
+          toggleBtn.classList.remove('border-[#9A7B56]', 'bg-[#F5EDE3]');
+          toggleBtn.classList.add('border-[#E5D8C9]', 'bg-[#FDF9F4]');
+        }
+      }
+
+      if (isNoelEnabled) {
+        snowLayer.classList.remove('hidden');
+        lightsBar.classList.remove('hidden');
+
+        if (!snowLayer.dataset.built) {
+          const symbols = ['❄', '❅', '•', '✦'];
+          let snowHTML = '';
+          for (let i = 0; i < 36; i++) {
+            const left = Math.random() * 100;
+            const size = 10 + Math.random() * 14;
+            const duration = 6 + Math.random() * 8;
+            const delay = Math.random() * 8;
+            const opacity = 0.55 + Math.random() * 0.45;
+            const sym = symbols[i % symbols.length];
+            snowHTML += `<span class="noel-flake" style="left:${left}%; font-size:${size}px; animation-duration:${duration}s; animation-delay:-${delay}s; opacity:${opacity};">${sym}</span>`;
+          }
+          snowLayer.innerHTML = snowHTML;
+          snowLayer.dataset.built = '1';
+        }
+
+        if (!lightsBar.dataset.built) {
+          const colors = ['#D9383A', '#F4C542', '#2E8B57', '#F2D2A9'];
+          let lightsHTML = '';
+          for (let i = 0; i < 24; i++) {
+            const c = colors[i % colors.length];
+            const delay = (i % 5) * 0.25;
+            lightsHTML += `<span class="noel-bulb" style="background:${c}; color:${c}; animation-delay:${delay}s;"></span>`;
+          }
+          lightsBar.innerHTML = lightsHTML;
+          lightsBar.dataset.built = '1';
+        }
+      } else {
+        snowLayer.classList.add('hidden');
+        lightsBar.classList.add('hidden');
+      }
+    }
+
+    function toggleNoelMode() {
+      isNoelEnabled = !isNoelEnabled;
+      localStorage.setItem('elin_noel_mode', isNoelEnabled ? 'true' : 'false');
+      renderNoelDecorations();
+      showToast(isNoelEnabled ? 'Đã bật trang trí Noel! Giáng sinh an lành!' : 'Đã tắt trang trí Noel.');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       updateCartBadge();
       setFooterPolicy('return');
@@ -2717,6 +2841,7 @@
       syncCategoryChipsAndRender();
       renderOrderTrackingTabsAndList();
       syncOrdersFromFirebase();
+      renderNoelDecorations();
     });
   </script>
 </body>
