@@ -171,12 +171,6 @@
             <span id="cart-badge" class="bg-[#F2D2A9] text-[#320810] text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full inline-flex items-center justify-center">0</span>
           </button>
 
-          <!-- Nút Bật / Tắt Trang trí Noel -->
-          <button id="noel-toggle-btn" onclick="toggleNoelMode()" title="Bật / Tắt trang trí Noel" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5D8C9] bg-[#FDF9F4] hover:bg-[#F5EDE3] text-[#2B0D12] text-xs sm:text-sm font-semibold shadow-sm transition shrink-0">
-            <svg class="w-4 h-4 text-[#9A7B56] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 6l2-2m-2 2l-2-2M12 18l2 2m-2-2l-2 2M6 12l-2-2m2 2l-2 2M18 12l2-2m-2 2l2 2"/></svg>
-            <span id="noel-toggle-text">Noel: Tắt</span>
-          </button>
-
           <!-- Hamburger mobile -->
           <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-[#F5EDE3] border border-[#E5D8C9] text-[#320810]" aria-label="Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
@@ -2650,6 +2644,18 @@
             </div>
           </div>
 
+          <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif-title font-bold text-xl text-[#320810]">Giao diện lễ hội</h2>
+              <p class="text-xs text-[#6B4B50] mt-0.5">Chỉ quản trị viên mới thấy và thay đổi chế độ hiển thị cho website.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setThemeMode('normal')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${currentThemeMode === 'normal' ? 'bg-[#320810] text-[#FDF9F4] border-[#320810]' : 'bg-[#FDF9F4] text-[#320810] border-[#D8C5B8] hover:border-[#5C111E]'}">✦ Bình thường</button>
+              <button onclick="setThemeMode('xmas')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${currentThemeMode === 'xmas' ? 'bg-[#5C111E] text-[#FDF9F4] border-[#5C111E]' : 'bg-[#FDF9F4] text-[#320810] border-[#D8C5B8] hover:border-[#5C111E]'}">❄️ Xmas</button>
+              <button onclick="setThemeMode('tet')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${currentThemeMode === 'tet' ? 'bg-[#C81D25] text-[#FDF9F4] border-[#C81D25]' : 'bg-[#FDF9F4] text-[#320810] border-[#D8C5B8] hover:border-[#C81D25]'}">🌸 Tết</button>
+            </div>
+          </div>
+
           <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-5 sm:p-7 space-y-4">
             <h2 class="font-serif-title font-bold text-2xl text-[#320810]">Quản lý &amp; Cập nhật trạng thái đơn</h2>
             ${orders.length === 0 ? `
@@ -2780,33 +2786,33 @@
     }
 
     // ---------- KHỞI TẠO ----------
-    // ---------- TRANG TRÍ NOEL (BẬT / TẮT) ----------
-    let isNoelEnabled = localStorage.getItem('elin_noel_mode') === 'true';
+    // ---------- TRANG TRÍ LỄ HỘI (BÌNH THƯỜNG / XMAS / TẾT) ----------
+    // Giá trị theme: 'normal' | 'xmas' | 'tet'
+    const storedTheme = localStorage.getItem('elin_theme_mode');
+    const legacyNoel = localStorage.getItem('elin_noel_mode');
+    let currentThemeMode = storedTheme || (legacyNoel === 'true' ? 'xmas' : 'normal');
 
     function renderNoelDecorations() {
       const snowLayer = document.getElementById('noel-snow-layer');
       const lightsBar = document.getElementById('noel-lights-bar');
       const toggleText = document.getElementById('noel-toggle-text');
+      const toggleIcon = document.getElementById('noel-toggle-icon');
       const toggleBtn = document.getElementById('noel-toggle-btn');
 
       if (!snowLayer || !lightsBar) return;
 
-      if (toggleText) toggleText.textContent = isNoelEnabled ? 'Noel: Bật' : 'Noel: Tắt';
-      if (toggleBtn) {
-        if (isNoelEnabled) {
+      if (currentThemeMode === 'xmas') {
+        if (toggleIcon) toggleIcon.textContent = '❄️';
+        if (toggleText) toggleText.textContent = 'Xmas';
+        if (toggleBtn) {
           toggleBtn.classList.add('border-[#9A7B56]', 'bg-[#F5EDE3]');
-          toggleBtn.classList.remove('border-[#E5D8C9]', 'bg-[#FDF9F4]');
-        } else {
-          toggleBtn.classList.remove('border-[#9A7B56]', 'bg-[#F5EDE3]');
-          toggleBtn.classList.add('border-[#E5D8C9]', 'bg-[#FDF9F4]');
+          toggleBtn.classList.remove('border-[#E5D8C9]', 'bg-[#FDF9F4]', 'border-[#C81D25]', 'bg-[#FFF5F5]', 'text-[#9E141B]');
         }
-      }
 
-      if (isNoelEnabled) {
         snowLayer.classList.remove('hidden');
         lightsBar.classList.remove('hidden');
 
-        if (!snowLayer.dataset.built) {
+        if (snowLayer.dataset.mode !== 'xmas') {
           const symbols = ['❄', '❅', '•', '✦'];
           let snowHTML = '';
           for (let i = 0; i < 36; i++) {
@@ -2819,10 +2825,10 @@
             snowHTML += `<span class="noel-flake" style="left:${left}%; font-size:${size}px; animation-duration:${duration}s; animation-delay:-${delay}s; opacity:${opacity};">${sym}</span>`;
           }
           snowLayer.innerHTML = snowHTML;
-          snowLayer.dataset.built = '1';
+          snowLayer.dataset.mode = 'xmas';
         }
 
-        if (!lightsBar.dataset.built) {
+        if (lightsBar.dataset.mode !== 'xmas') {
           const colors = ['#D9383A', '#F4C542', '#2E8B57', '#F2D2A9'];
           let lightsHTML = '';
           for (let i = 0; i < 24; i++) {
@@ -2831,19 +2837,81 @@
             lightsHTML += `<span class="noel-bulb" style="background:${c}; color:${c}; animation-delay:${delay}s;"></span>`;
           }
           lightsBar.innerHTML = lightsHTML;
-          lightsBar.dataset.built = '1';
+          lightsBar.dataset.mode = 'xmas';
+        }
+      } else if (currentThemeMode === 'tet') {
+        if (toggleIcon) toggleIcon.textContent = '🌸';
+        if (toggleText) toggleText.textContent = 'Tết';
+        if (toggleBtn) {
+          toggleBtn.classList.add('border-[#C81D25]', 'bg-[#FFF5F5]', 'text-[#9E141B]');
+          toggleBtn.classList.remove('border-[#E5D8C9]', 'bg-[#FDF9F4]', 'border-[#9A7B56]', 'bg-[#F5EDE3]');
+        }
+
+        snowLayer.classList.remove('hidden');
+        lightsBar.classList.remove('hidden');
+
+        if (snowLayer.dataset.mode !== 'tet') {
+          const symbols = ['🌸', '🌼', '🧧', '✨', '•'];
+          const tetColors = ['#FF9BB3', '#F4C542', '#D9383A', '#F2D2A9'];
+          let tetHTML = '';
+          for (let i = 0; i < 32; i++) {
+            const left = Math.random() * 100;
+            const size = 12 + Math.random() * 12;
+            const duration = 7 + Math.random() * 7;
+            const delay = Math.random() * 8;
+            const opacity = 0.65 + Math.random() * 0.35;
+            const sym = symbols[i % symbols.length];
+            const col = tetColors[i % tetColors.length];
+            tetHTML += `<span class="noel-flake" style="left:${left}%; font-size:${size}px; color:${col}; animation-duration:${duration}s; animation-delay:-${delay}s; opacity:${opacity};">${sym}</span>`;
+          }
+          snowLayer.innerHTML = tetHTML;
+          snowLayer.dataset.mode = 'tet';
+        }
+
+        if (lightsBar.dataset.mode !== 'tet') {
+          const colors = ['#D9383A', '#F4C542', '#FF6B6B', '#FFD166'];
+          let lightsHTML = '';
+          for (let i = 0; i < 24; i++) {
+            const c = colors[i % colors.length];
+            const delay = (i % 5) * 0.25;
+            lightsHTML += `<span class="noel-bulb" style="background:${c}; color:${c}; animation-delay:${delay}s;"></span>`;
+          }
+          lightsBar.innerHTML = lightsHTML;
+          lightsBar.dataset.mode = 'tet';
         }
       } else {
+        if (toggleIcon) toggleIcon.textContent = '✦';
+        if (toggleText) toggleText.textContent = 'Bình thường';
+        if (toggleBtn) {
+          toggleBtn.classList.remove('border-[#9A7B56]', 'bg-[#F5EDE3]', 'border-[#C81D25]', 'bg-[#FFF5F5]', 'text-[#9E141B]');
+          toggleBtn.classList.add('border-[#E5D8C9]', 'bg-[#FDF9F4]');
+        }
         snowLayer.classList.add('hidden');
         lightsBar.classList.add('hidden');
       }
     }
 
     function toggleNoelMode() {
-      isNoelEnabled = !isNoelEnabled;
-      localStorage.setItem('elin_noel_mode', isNoelEnabled ? 'true' : 'false');
+      if (currentThemeMode === 'normal') {
+        currentThemeMode = 'xmas';
+      } else if (currentThemeMode === 'xmas') {
+        currentThemeMode = 'tet';
+      } else {
+        currentThemeMode = 'normal';
+      }
+      setThemeMode(currentThemeMode);
+    }
+
+    function setThemeMode(mode) {
+      currentThemeMode = mode;
+      localStorage.setItem('elin_theme_mode', currentThemeMode);
       renderNoelDecorations();
-      showToast(isNoelEnabled ? 'Đã bật trang trí Noel! Giáng sinh an lành!' : 'Đã tắt trang trí Noel.');
+      const msg =
+        currentThemeMode === 'xmas' ? 'Đã bật giao diện Xmas! Giáng sinh an lành!' :
+        currentThemeMode === 'tet' ? 'Đã bật giao diện Tết! Chúc mừng năm mới!' :
+        'Đã chuyển về giao diện Bình thường.';
+      showToast(msg);
+      if (currentTab === 'admin' && isAdminLoggedIn) renderAdminPage();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
