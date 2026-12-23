@@ -1360,10 +1360,12 @@
 
     const ORDER_STATUSES = [
       'Tất cả',
+      'Chờ thanh toán',
       'Chờ xác nhận',
       'Chờ lấy hàng',
       'Chờ giao hàng',
       'Đã giao',
+      'Chờ xác nhận trả hàng',
       'Trả hàng',
       'Đã hủy'
     ];
@@ -1409,12 +1411,12 @@
       }
     }
 
-    async function updateOrderStatusInFirebase(code, newStatus) {
+    async function updateOrderStatusInFirebase(code, newStatus, extraFields = {}) {
       try {
         await fetch(`${FIREBASE_DB_URL}/orders/${encodeURIComponent(code)}.json`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus })
+          body: JSON.stringify({ status: newStatus, ...extraFields })
         });
       } catch (err) {
         console.warn('Lỗi cập nhật trạng thái trên Firebase:', err);
@@ -2149,11 +2151,17 @@
 
       const { subtotal, discount, shippingFee, total } = calcTotals();
       const orderCode = 'ELIN-2026' + Math.floor(1000 + Math.random() * 9000);
+      const isOnlinePay = selectedPaymentMethod === 'QR' || selectedPaymentMethod === 'ZALOPAY';
+      const initialStatus = isOnlinePay ? 'Chờ thanh toán' : 'Chờ xác nhận';
+      const paymentExpiresAt = isOnlinePay ? (Date.now() + 23 * 60 * 60 * 1000) : null;
+
       const newOrder = {
         code: orderCode,
         timestamp: Date.now(),
         createdAt: new Date().toLocaleString('vi-VN'),
-        status: 'Chờ xác nhận',
+        status: initialStatus,
+        paymentMethodKey: selectedPaymentMethod,
+        paymentExpiresAt,
         method: methodLabel,
         voucher: appliedVoucher,
         shipping: { ...shippingInfo },
@@ -2170,18 +2178,21 @@
 
       document.getElementById('subtab-pay').innerHTML = `
         <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-3xl p-10 text-center space-y-4">
-          <div class="w-16 h-16 mx-auto rounded-full bg-[#5C111E] text-[#FDF9F4] flex items-center justify-center text-2xl font-bold">✓</div>
-          <h2 class="font-serif-title font-bold text-3xl text-[#320810]">Đặt hàng thành công!</h2>
+          <div class="w-16 h-16 mx-auto rounded-full ${isOnlinePay ? 'bg-amber-600' : 'bg-[#5C111E]'} text-[#FDF9F4] flex items-center justify-center text-2xl font-bold">${isOnlinePay ? '◷' : '✓'}</div>
+          <h2 class="font-serif-title font-bold text-3xl text-[#320810]">${isOnlinePay ? 'Đơn hàng đang chờ thanh toán!' : 'Đặt hàng thành công!'}</h2>
           <p class="text-sm text-[#5C3A40]">Cảm ơn bạn đã mua sắm tại <strong>ELIN FASHION</strong>. Phương thức: <strong>${methodLabel}</strong></p>
           <div class="inline-block bg-[#FDF9F4] border-2 border-[#5C111E] text-[#320810] font-mono font-bold text-2xl px-6 py-2.5 rounded-2xl">${orderCode}</div>
-          <p class="text-xs text-[#6B4B50]">Đơn hàng đang ở trạng thái <strong>Chờ xác nhận</strong>.</p>
+          ${isOnlinePay
+            ? `<p class="text-xs sm:text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 inline-block">Đơn hàng đang ở trạng thái <strong>Chờ thanh toán</strong> và được <strong>giữ trong 23 giờ</strong>. Bạn có thể vào mục <strong>Đơn hàng của tôi</strong> để quét mã thanh toán hoặc hủy đơn hàng.</p>`
+            : `<p class="text-xs text-[#6B4B50]">Đơn hàng đang ở trạng thái <strong>Chờ xác nhận</strong>.</p>`
+          }
           <div class="pt-3 flex flex-wrap justify-center gap-3">
-            <button onclick="orderStatusFilter='Tất cả'; trackingSearchCode=''; trackingSearchPhone=''; switchCheckoutSubtab('track');" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] px-6 py-3 rounded-xl text-sm font-bold transition">Xem đơn hàng của tôi</button>
+            <button onclick="orderStatusFilter='${isOnlinePay ? 'Chờ thanh toán' : 'Tất cả'}'; trackingSearchCode=''; trackingSearchPhone=''; switchCheckoutSubtab('track');" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] px-6 py-3 rounded-xl text-sm font-bold transition">${isOnlinePay ? 'Thanh toán / Xem đơn hàng' : 'Xem đơn hàng của tôi'}</button>
             <button onclick="switchTab('products')" class="bg-[#FDF9F4] border border-[#D8C5B8] text-[#320810] px-6 py-3 rounded-xl text-sm font-bold transition">Tiếp tục mua sắm</button>
           </div>
         </div>
       `;
-      showToast(`Đặt hàng thành công! Mã đơn: ${orderCode}`);
+      showToast(isOnlinePay ? `Đơn ${orderCode} đang chờ thanh toán (giữ trong 23 giờ).` : `Đặt hàng thành công! Mã đơn: ${orderCode}`);
     }
 
     // ---------- THEO DÕI ĐƠN HÀNG ----------
@@ -2232,8 +2243,33 @@
       const steps = ['Chờ xác nhận', 'Chờ lấy hàng', 'Chờ giao hàng', 'Đã giao'];
       listEl.innerHTML = filtered.map(order => {
         const currentStepIdx = steps.indexOf(order.status);
-        const canCancel = order.status === 'Chờ xác nhận' || order.status === 'Chờ lấy hàng';
-        const canReturn = order.status === 'Đã giao';
+        const isWaitingPay = order.status === 'Chờ thanh toán';
+        const isWaitingReturnConfirm = order.status === 'Chờ xác nhận trả hàng';
+        const isDelivered = order.status === 'Đã giao';
+        // Tự hiểu đã nhận hàng sau 24 giờ kể từ lúc giao (không hiển thị dòng giải thích ra UI)
+        const autoReceived = isDelivered && order.deliveredAt && (Date.now() - order.deliveredAt >= 24 * 60 * 60 * 1000);
+        const isReceived = Boolean(order.received || autoReceived);
+        const hasReview = Boolean(order.review && order.review.rating);
+
+        const canCancel = isWaitingPay || order.status === 'Chờ xác nhận' || order.status === 'Chờ lấy hàng';
+        const canReturn = isDelivered && !isReceived;
+        const canConfirmReceived = isDelivered && !isReceived;
+        const canBuyAgain = isDelivered || order.status === 'Đã hủy' || order.status === 'Trả hàng';
+
+        let remainingText = '23 giờ';
+        if (isWaitingPay && order.paymentExpiresAt) {
+          const diffMs = Math.max(0, order.paymentExpiresAt - Date.now());
+          const hrs = Math.floor(diffMs / (1000 * 60 * 60));
+          const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+          remainingText = diffMs > 0 ? `${hrs} giờ ${mins} phút` : 'đã hết hạn';
+        }
+
+        const badgeClass =
+          order.status === 'Đã hủy' ? 'bg-red-100 text-red-800' :
+          order.status === 'Trả hàng' ? 'bg-amber-100 text-amber-800' :
+          order.status === 'Chờ thanh toán' ? 'bg-orange-100 text-orange-800' :
+          order.status === 'Chờ xác nhận trả hàng' ? 'bg-yellow-100 text-yellow-800' :
+          'bg-[#5C111E] text-[#FDF9F4]';
 
         return `
           <div class="bg-[#FDF9F4] border border-[#E5D8C9] rounded-2xl p-5 sm:p-6 space-y-4">
@@ -2243,12 +2279,38 @@
                 <div class="text-xs text-[#6B4B50] mt-0.5">Thanh toán: <strong class="text-[#5C111E]">${order.method}</strong></div>
                 <div class="text-xs text-[#6B4B50] mt-0.5">Giao đến: ${order.shipping.name} (${order.shipping.phone}) — ${order.shipping.address}</div>
               </div>
-              <span class="px-3.5 py-1.5 rounded-full text-xs font-bold ${
-                order.status === 'Đã hủy' ? 'bg-red-100 text-red-800' :
-                order.status === 'Trả hàng' ? 'bg-amber-100 text-amber-800' :
-                'bg-[#5C111E] text-[#FDF9F4]'
-              }">${order.status}</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-bold ${badgeClass}">${order.status}</span>
             </div>
+
+            ${isWaitingPay ? `
+              <div class="bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-orange-900 flex flex-wrap items-center justify-between gap-2">
+                <span>◷ <strong>Chờ thanh toán</strong> — đơn hàng được giữ trong <strong>23 giờ</strong> (còn lại: <strong>${remainingText}</strong>).</span>
+              </div>
+            ` : ''}
+
+            ${isWaitingReturnConfirm ? `
+              <div class="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-yellow-900">
+                Yêu cầu trả hàng của bạn đang được <strong>chờ Admin xác nhận</strong>.
+              </div>
+            ` : ''}
+
+            ${order.status === 'Trả hàng' && order.refundedAt ? `
+              <div class="bg-[#2B2B2B] text-[#F5ECE4] rounded-xl px-4 py-3 text-xs sm:text-sm flex items-center gap-2.5 shadow-sm">
+                <svg class="w-4 h-4 text-[#7DD3FC] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+                <span>Đã hoàn tiền xong <strong class="text-[#7DD3FC] underline">${formatVND(order.refundAmount || order.total)}</strong> vào <strong>${order.refundedAt}</strong></span>
+              </div>
+            ` : ''}
+
+            ${hasReview ? `
+              <div class="bg-[#F5EDE3] border border-[#E5D8C9] rounded-xl px-4 py-3 text-xs sm:text-sm space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-[#320810]">Đánh giá của bạn:</span>
+                  <span class="text-amber-500 tracking-wider text-sm">${'★'.repeat(order.review.rating)}${'☆'.repeat(5 - order.review.rating)}</span>
+                </div>
+                ${order.review.comment ? `<p class="text-[#4A252C]">${order.review.comment}</p>` : ''}
+                ${order.review.createdAt ? `<div class="text-[11px] text-[#7A5A60]">${order.review.createdAt}</div>` : ''}
+              </div>
+            ` : ''}
 
             ${currentStepIdx !== -1 ? `
               <div class="grid grid-cols-4 gap-2 pt-1 pb-2">
@@ -2267,9 +2329,13 @@
 
             <div class="flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-[#E5D8C9]">
               <div class="font-bold text-base text-[#320810]">Tổng cộng: <span class="text-[#5C111E]">${formatVND(order.total)}</span></div>
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2">
+                ${isWaitingPay ? `<button onclick="openPendingPaymentModal('${order.code}')" class="bg-[#5C111E] hover:bg-[#320810] text-white text-xs font-bold px-4 py-2 rounded-xl transition">Thanh toán ngay</button>` : ''}
                 ${canCancel ? `<button onclick="updateOrderStatus('${order.code}', 'Đã hủy')" class="bg-red-800 hover:bg-red-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Hủy đơn</button>` : ''}
-                ${canReturn ? `<button onclick="updateOrderStatus('${order.code}', 'Trả hàng')" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Yêu cầu trả hàng</button>` : ''}
+                ${canReturn ? `<button onclick="requestReturnOrder('${order.code}')" class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Yêu cầu trả hàng</button>` : ''}
+                ${canConfirmReceived ? `<button onclick="confirmReceivedOrder('${order.code}')" class="bg-[#5C111E] hover:bg-[#320810] text-white text-xs font-bold px-4 py-2 rounded-xl transition">Đã nhận được hàng</button>` : ''}
+                ${isReceived ? `<button onclick="openReviewModal('${order.code}')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">${hasReview ? 'Sửa đánh giá' : 'Viết đánh giá'}</button>` : ''}
+                ${canBuyAgain ? `<button onclick="buyAgainOrder('${order.code}')" class="bg-[#320810] hover:bg-[#5C111E] text-[#FDF9F4] text-xs font-bold px-4 py-2 rounded-xl transition">Mua lại</button>` : ''}
               </div>
             </div>
           </div>
@@ -2277,13 +2343,180 @@
       }).join('');
     }
 
+    function requestReturnOrder(code) {
+      updateOrderStatus(code, 'Chờ xác nhận trả hàng');
+    }
+
+    function confirmReceivedOrder(code) {
+      const idx = orders.findIndex(o => o.code === code);
+      if (idx === -1) return;
+      const receivedAt = Date.now();
+      orders[idx].received = true;
+      orders[idx].receivedAt = receivedAt;
+      localStorage.setItem('elin_orders', JSON.stringify(orders));
+      updateOrderStatusInFirebase(code, orders[idx].status, { received: true, receivedAt });
+      showToast(`Cảm ơn bạn đã xác nhận nhận được hàng cho đơn ${code}!`);
+      renderOrderTrackingTabsAndList();
+    }
+
+    let reviewModalState = { code: '', rating: 5, comment: '' };
+
+    function openReviewModal(code) {
+      const order = orders.find(o => o.code === code);
+      if (!order) return;
+      reviewModalState = {
+        code,
+        rating: (order.review && order.review.rating) || 5,
+        comment: (order.review && order.review.comment) || ''
+      };
+      renderReviewModalBody();
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function setReviewRating(stars) {
+      const textarea = document.getElementById('review-comment-input');
+      if (textarea) reviewModalState.comment = textarea.value;
+      reviewModalState.rating = stars;
+      renderReviewModalBody();
+    }
+
+    function renderReviewModalBody() {
+      const { code, rating, comment } = reviewModalState;
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="text-center space-y-1">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#7F1B2C]">Đơn hàng ${code}</div>
+            <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-[#320810]">Viết đánh giá sản phẩm</h2>
+            <p class="text-xs text-[#6B4B50]">Chia sẻ cảm nhận của bạn để giúp ELIN FASHION phục vụ tốt hơn nhé!</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-2 py-2">
+            <div class="flex items-center gap-2">
+              ${[1, 2, 3, 4, 5].map(s => `
+                <button type="button" onclick="setReviewRating(${s})" class="text-3xl sm:text-4xl transition transform hover:scale-110 ${s <= rating ? 'text-amber-500' : 'text-[#D8C5B8]'}" aria-label="${s} sao">★</button>
+              `).join('')}
+            </div>
+            <div class="text-xs font-bold text-[#5C111E]">${rating} / 5 sao</div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#320810] mb-1.5">Nội dung đánh giá</label>
+            <textarea id="review-comment-input" rows="4" placeholder="Chất liệu vải, form dáng, giao hàng thế nào..." class="w-full bg-[#F5EDE3] border border-[#D8C5B8] rounded-2xl px-4 py-3 text-sm outline-none focus:border-[#5C111E]">${comment}</textarea>
+          </div>
+
+          <div class="flex flex-wrap justify-end gap-3 pt-1">
+            <button onclick="closeProductModal()" class="bg-[#F5EDE3] border border-[#D8C5B8] text-[#320810] px-5 py-2.5 rounded-xl text-sm font-bold transition">Hủy</button>
+            <button onclick="submitOrderReview()" class="bg-[#5C111E] hover:bg-[#320810] text-white px-6 py-2.5 rounded-xl text-sm font-bold transition">Gửi đánh giá</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitOrderReview() {
+      const { code, rating } = reviewModalState;
+      const comment = (document.getElementById('review-comment-input')?.value || '').trim();
+      const idx = orders.findIndex(o => o.code === code);
+      if (idx === -1) return;
+      const review = {
+        rating,
+        comment,
+        createdAt: new Date().toLocaleString('vi-VN')
+      };
+      orders[idx].review = review;
+      localStorage.setItem('elin_orders', JSON.stringify(orders));
+      updateOrderStatusInFirebase(code, orders[idx].status, { review });
+      closeProductModal();
+      showToast(`Cảm ơn bạn đã đánh giá ${rating} sao cho đơn ${code}!`);
+      renderOrderTrackingTabsAndList();
+    }
+
+    function buyAgainOrder(code) {
+      const order = orders.find(o => o.code === code);
+      if (!order || !order.items) return;
+      order.items.forEach(item => {
+        const idx = cart.findIndex(c => c.id === item.id && c.size === item.size && c.color === item.color);
+        if (idx > -1) {
+          cart[idx].qty += item.qty;
+        } else {
+          cart.push({ ...item });
+        }
+      });
+      saveCart();
+      showToast(`Đã thêm lại sản phẩm của đơn ${code} vào giỏ hàng!`);
+      switchTab('cart');
+    }
+
+    function openPendingPaymentModal(code) {
+      const order = orders.find(o => o.code === code);
+      if (!order) return;
+      const isZalo = order.paymentMethodKey === 'ZALOPAY' || (order.method && order.method.toLowerCase().includes('zalo'));
+      const bankQrFallback = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`TECHCOMBANK|9968117025|NGUYEN BAO HAN|${order.total} VND|ELIN ${order.shipping?.phone || ''}`)}`;
+      const zaloQrFallback = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=0068FF&bgcolor=FFFFFF&data=${encodeURIComponent(`ZALOPAY|NGUYEN BAO HAN|${order.total} VND|ELIN ${order.shipping?.phone || ''}`)}`;
+
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="p-6 sm:p-8 text-center space-y-5">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#7F1B2C]">Thanh toán đơn hàng ${order.code}</div>
+            <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-[#320810]">${isZalo ? 'Quét mã QR ZaloPay' : 'Quét mã QR Techcombank'}</h2>
+          </div>
+          <div class="inline-block ${isZalo ? 'bg-[#0068FF] p-3 rounded-2xl' : 'bg-white p-3 rounded-2xl border border-[#D8C5B8]'} shadow-md">
+            <div class="bg-white p-1.5 rounded-xl">
+              <img src="${isZalo ? QR_CONFIG.zalopay : QR_CONFIG.techcombank}" alt="Mã QR thanh toán" class="w-48 h-48 object-contain" onerror="this.onerror=null; this.src='${isZalo ? zaloQrFallback : bankQrFallback}'"/>
+            </div>
+          </div>
+          <div class="text-sm text-[#4A252C] space-y-1">
+            <div><strong>Số tiền cần thanh toán:</strong> <span class="font-bold text-[#5C111E] text-lg">${formatVND(order.total)}</span></div>
+            <div><strong>Người nhận:</strong> NGUYỄN BẢO HÂN</div>
+            ${!isZalo ? `<div><strong>STK Techcombank:</strong> <span class="font-mono font-bold">9968117025</span></div>` : ''}
+            <div><strong>Nội dung CK:</strong> <span class="font-mono bg-[#F5EDE3] px-2 py-0.5 rounded font-bold">ELIN ${order.shipping?.phone || 'DH'}</span></div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="confirmPendingPayment('${order.code}')" class="bg-[#5C111E] hover:bg-[#320810] text-white px-6 py-3 rounded-xl text-sm font-bold transition">Tôi đã thanh toán</button>
+            <button onclick="closeProductModal()" class="bg-[#F5EDE3] border border-[#D8C5B8] text-[#320810] px-6 py-3 rounded-xl text-sm font-bold transition">Đóng</button>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function confirmPendingPayment(code) {
+      closeProductModal();
+      updateOrderStatus(code, 'Chờ xác nhận');
+      showToast(`Đã xác nhận thanh toán cho đơn ${code}. Đơn hàng đang chờ Admin xác nhận!`);
+    }
+
+    function formatRefundDateVN(dateObj) {
+      const months = ['Một', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười Một', 'Mười Hai'];
+      return `${dateObj.getDate()} tháng ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+    }
+
     function updateOrderStatus(code, newStatus) {
       const idx = orders.findIndex(o => o.code === code);
       if (idx === -1) return;
       orders[idx].status = newStatus;
+      const extraFields = {};
+      if (newStatus === 'Đã giao' && !orders[idx].deliveredAt) {
+        const deliveredAt = Date.now();
+        orders[idx].deliveredAt = deliveredAt;
+        extraFields.deliveredAt = deliveredAt;
+      }
+      if (newStatus === 'Trả hàng') {
+        const refundDate = formatRefundDateVN(new Date());
+        orders[idx].refundedAt = refundDate;
+        orders[idx].refundAmount = orders[idx].total;
+        extraFields.refundedAt = refundDate;
+        extraFields.refundAmount = orders[idx].total;
+      }
       localStorage.setItem('elin_orders', JSON.stringify(orders));
-      updateOrderStatusInFirebase(code, newStatus);
-      showToast(`Đơn hàng ${code} đã cập nhật sang trạng thái "${newStatus}".`);
+      updateOrderStatusInFirebase(code, newStatus, extraFields);
+      showToast(newStatus === 'Trả hàng'
+        ? `Đã xác nhận trả hàng & hoàn tiền ${formatVND(orders[idx].total)} cho đơn ${code}.`
+        : `Đơn hàng ${code} đã cập nhật sang trạng thái "${newStatus}".`
+      );
       renderOrderTrackingTabsAndList();
       if (currentTab === 'admin') renderAdminPage();
     }
@@ -2312,7 +2545,7 @@
       }
 
       const totalOrders = orders.length;
-      const pendingCount = orders.filter(o => o.status === 'Chờ xác nhận').length;
+      const pendingCount = orders.filter(o => o.status === 'Chờ xác nhận' || o.status === 'Chờ xác nhận trả hàng').length;
       const shippingCount = orders.filter(o => o.status === 'Chờ lấy hàng' || o.status === 'Chờ giao hàng').length;
       const revenue = orders.filter(o => o.status !== 'Đã hủy' && o.status !== 'Trả hàng').reduce((s, o) => s + o.total, 0);
 
